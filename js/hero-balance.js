@@ -88,10 +88,27 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
     addEventListener('resize', draw); draw();
   }
-  // Big numbers: the four screens pop up when they come into view
-  const big = document.getElementById('big');
-  if (big && !reduce && 'IntersectionObserver' in window) {
-    big.classList.add('wait');
-    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { big.classList.remove('wait'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(big);
+  // Things that wait until they are seen
+  const seen = (el, by) => {
+    if (!el || reduce || !('IntersectionObserver' in window)) return;
+    el.classList.add('wait');
+    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { el.classList.remove('wait'); o.disconnect(); } }, { rootMargin: `0px 0px -${by}% 0px` }).observe(el);
+  };
+  seen(document.getElementById('big'), 25); seen(document.querySelector('.phys ul'), 22);
+
+  // The wordmark is a seesaw: push either end and it rocks back to level
+  const tip = document.querySelector('.logo-tip');
+  seen(tip, 15);
+  if (tip && !reduce) {
+    let a = 0, v = 0, on = 0, t0 = 0;
+    const rock = t => {
+      const dt = Math.min(.03, (t - t0) / 1000 || .016); t0 = t;
+      v += (-70 * a - 3.4 * v) * dt; a = Math.max(-9, Math.min(9, a + v * dt));
+      if (Math.abs(a) < .03 && Math.abs(v) < .2) { a = v = on = 0; } else on = requestAnimationFrame(rock);
+      tip.style.setProperty('--tip', a.toFixed(2) + 'deg');
+    };
+    const push = (e, f) => { const r = tip.querySelector('.word').getBoundingClientRect(); v += Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)) * f; if (!on) { t0 = performance.now(); on = requestAnimationFrame(rock); } };
+    tip.addEventListener('pointerdown', e => push(e, 75));
+    tip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') push(e, 40); });
   }
 })();
