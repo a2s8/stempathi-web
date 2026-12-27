@@ -177,3 +177,9 @@
 @media(min-width:761px){.stop{gap:11vw}.duo img{height:min(37vh,340px)}.on .stop{padding:140px 0 84px}}
 @media(max-width:640px){.world .w-play{padding-bottom:86px}.w-avik{bottom:52px}.shore{height:46px}.w-bal.red{bottom:50px}.w-bal.blue{bottom:78px}}
 .legs button{white-space:nowrap}@media(max-width:420px){.legs button{padding:0 11px;font-size:14px}}
+/* solved: the box opens and shows what x was */
+.x-in,.x-num{opacity:0}.x-lid,.x-let,.x-num{transform-box:fill-box;transform-origin:50% 50%}.x-lid{transform-origin:0 100%}.x-num{transform:translateY(-6px) scale(.2)}
+.won .x-in{opacity:1}.won .x-lid{transform:translate(-3px,-5px) rotate(-38deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .45s}.won .x-in{transition:opacity .1s .45s}
+.won .x-let{opacity:0;transform:scale(.3);transition:transform .3s .45s,opacity .3s .45s}.won .x-num{opacity:1;transform:none;transition:transform .55s cubic-bezier(.2,1.7,.4,1) .75s,opacity .2s .75s}
+@media(prefers-reduced-motion:reduce){.won .x-in,.won .x-lid,.won .x-let,.won .x-num{transition:none}}
+.hb-block svg image{transform:none!important}
