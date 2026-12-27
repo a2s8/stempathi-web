@@ -59,28 +59,39 @@
     next.addEventListener('click', () => { load(p + 1); });
     load(0);
   }
-  // Island path: the kayak paddles past each island as the page scrolls; the dots behind it turn gold
-  const map = document.getElementById('map');
-  if (map) {
-    const paths = map.querySelectorAll('svg > path'), wake = map.querySelector('#wake rect'), boat = map.querySelector('.boat'), isles = [...map.querySelectorAll('.isle')];
-    let len = 0, H = 0, ends = [0, 0], cy = null, raf = 0;
+  // Island journey: scrolling paddles the kayak across the sea; the page holds still and each lesson pops up opposite its island
+  const sec = document.getElementById('path');
+  if (sec && !reduce) {
+    sec.classList.add('on');
+    const track = sec.querySelector('.track'), stops = [...sec.querySelectorAll('.stop')], boat = sec.querySelector('.boat'), legs = [...sec.querySelectorAll('.legs button')];
+    const paths = sec.querySelectorAll('.route path'), wake = sec.querySelector('#wake rect'), last = stops.length - 1;
+    let W = 0, H = 0, now = null, raf = 0;
+    const sea = x => H * (W > 760 ? .79 : .41) + Math.sin(x / W * Math.PI * 2) * H * (W > 760 ? .05 : .035); // the route's height at any point of the sea
+    const rest = t => { const i = Math.min(last - 1, Math.floor(t)), f = Math.max(0, Math.min(1, (t - i - .32) / .36)); return i + f * f * (3 - 2 * f); }; // it waits at each island
     const draw = () => {
-      const w = map.clientWidth; H = map.clientHeight; map.querySelector('svg').setAttribute('viewBox', `0 0 ${w} ${H}`);
-      const pts = isles.map((e, i) => [w * (i % 2 ? .25 : .75), e.offsetTop + e.offsetHeight * .46]);
-      pts.push([w / 2, H - 4]);
-      let d = `M${pts[0]}`; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], m = (b[1] - a[1]) * .55; d += ` C${a[0]},${a[1] + m} ${b[0]},${b[1] - m} ${b}`; }
-      paths.forEach(p => p.setAttribute('d', d)); len = paths[0].getTotalLength(); ends = [pts[0][1], H - 60]; go();
+      W = sec.clientWidth; H = sec.querySelector('.stage').clientHeight; let d = '';
+      for (let x = 0; x <= W * stops.length; x += W / 24) d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + sea(x).toFixed(1);
+      paths.forEach(p => p.setAttribute('d', d)); now = null; go();
     };
-    const at = y => { let a = 0, b = len; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (paths[0].getPointAtLength(m).y < y) a = m; else b = m; } return paths[0].getPointAtLength(a); }; // the route only ever goes down
     const go = () => {
-      const want = Math.max(ends[0], Math.min(ends[1], innerHeight * .56 - map.getBoundingClientRect().top));
-      cy = cy === null || reduce ? want : cy + (want - cy) * .14;
-      const p = at(cy), q = at(Math.min(ends[1], cy + 12)), lean = reduce ? 0 : Math.max(-9, Math.min(9, (q.x - p.x) * .7));
-      boat.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-62%) rotate(${lean}deg)`; wake.setAttribute('height', cy);
-      isles.forEach(e => e.classList.toggle('on', cy > e.offsetTop + 30));
-      raf = Math.abs(want - cy) > .5 ? requestAnimationFrame(go) : 0;
+      const r = sec.getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / (r.height - H))) * last, want = rest(t);
+      now = now === null ? want : now + (want - now) * .16;
+      if (Math.abs(want - now) < .0008) now = want;
+      const x = (now + .5) * W, lean = Math.max(-9, Math.min(4, (sea(x + 20) - sea(x - 20)) * .8)), at = Math.round(now);
+      track.style.transform = `translate3d(${-now * W}px,0,0)`; wake.setAttribute('width', x);
+      boat.style.transform = `translate(${W / 2}px,${sea(x)}px) translate(-50%,-62%) rotate(${lean}deg)`;
+      stops.forEach((e, i) => e.classList.toggle('here', r.top < H * .45 && Math.abs(now - i) < .3));
+      sec.dataset.at = at; legs.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      raf = now !== want ? requestAnimationFrame(go) : 0;
     };
+    legs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - H) * i / last, behavior: 'smooth' })));
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
-    addEventListener('resize', draw); addEventListener('load', draw); draw();
+    addEventListener('resize', draw); draw();
+  }
+  // Big numbers: the four screens pop up when they come into view
+  const big = document.getElementById('big');
+  if (big && !reduce && 'IntersectionObserver' in window) {
+    big.classList.add('wait');
+    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { big.classList.remove('wait'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(big);
   }
 })();
