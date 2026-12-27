@@ -192,15 +192,15 @@
 #hb-get{display:inline-block;padding:12px 0;margin:-12px 0;color:#0b5d57;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}
 #hb-get:hover{color:#0b3a42}#hb-get:focus-visible{outline:3px solid #0b3a42;outline-offset:-6px;border-radius:12px}
 @media(max-width:640px){.w-talk.won #hb-eq{display:none}#hb-get{display:block;width:max-content;padding:4px 0 12px;margin:0 0 -12px}}
-/* the wordmark in tube glass on the app icon's seesaw, a gold bar on a blue metal triangle. The i is an upside-down "!" that flips over when something goes well */
-.logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:-0.1196em;top:-0.0128em;width:var(--w);height:1.1957em;background:url(/img/logo-glass.webp?v=5) var(--x) 0/5.4043em 2.3913em no-repeat}
-.flip{transform-origin:50% 42%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.go{animation-delay:0s}
+/* the wordmark in the sripathi.one glass; the i is an upside-down "!" that flips over */
+.logo-tip .word{font-size:clamp(60px,min(8.4vw,14vh),112px);padding-top:.08em;margin-bottom:.12em}
+.logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:0;top:-0.0128em;width:100%;height:1.3261em;background:url(/img/logo-true.webp?v=1) var(--x) 0/5.3913em 1.3261em no-repeat}
+.flip{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 13%);mask:linear-gradient(90deg,transparent 4%,#000 13%);transform-origin:38.8% 34%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.go{animation-delay:0s}
 @keyframes lm-flip{0%,100%{transform:none}8%{transform:scale(1.08,.9)}23%{transform:translateY(-.6em) rotate(95deg)}37%{transform:rotate(180deg) scale(1.1,.92)}44%,70%{transform:rotate(180deg)}85%{transform:translateY(-.4em) rotate(270deg)}99.9%{transform:rotate(360deg)}}
-.logo-tip .beamrow{height:50px;margin-top:5px}.logo-tip .beam{height:15px;border-radius:8px;background:linear-gradient(#b9740c,#fff0b0 13%,#ffd766 30%,#f3b02f 52%,#d98a12 76%,#ffd873 91%,#a8640a)!important;box-shadow:0 0 0 1px #8a5206,0 4px 7px #06283a55}
+/* the app icon's seesaw, a gold bar on a blue metal triangle */
+.logo-tip .beamrow{height:50px;margin-top:5px}.logo-tip .beam{height:15px;border-radius:8px;background:linear-gradient(#b9740c,#fff0b0 13%,#ffd766 30%,#f3b02f 52%,#d98a12 76%,#ffd873 91%,#a8640a)!important;box-shadow:0 0 0 1px #8a5206,0 5px 8px #7a3a1a40}
 .logo-tip .fulcrum{top:13px;z-index:0;border:0!important;width:58px;height:37px;background:url(/img/logo-stand.svg?v=2) center/100% 100% no-repeat}
-.logo-fly.ink .word .l:not(.li):before{background-position-y:-1.1957em}
-/* a glass bubble around "EMpathi"; the i hops out through it */
-.logo-tip .word{font-size:clamp(53px,min(7.3vw,12vh),94px);margin-bottom:.37em;padding-top:.1em}.logo-tip .emw{margin:0 .2em 0 .27em}
-.logo-tip .hl{left:-0.36em;right:-0.37em;top:-0.29em;bottom:-0.47em;z-index:1;pointer-events:none;border-radius:0;background:url(/img/logo-bubble-sky.webp?v=1) 0 0/100% 100% no-repeat!important}
-.logo-fly.ink .hl{background-image:url(/img/logo-bubble-bar.webp?v=1)!important}
-@media(max-width:380px){.logo-tip .word{font-size:45px}}
+@media(max-width:640px){.logo-tip .word{font-size:min(16.2vw,66px)}}
+/* a bright morning sky, so light comes through the glass */
+.world{background:linear-gradient(#fff6ee 0,#ffe9db 26%,#fbe3da 40%,#c9e8f3 58%,#8fd3ee 72%);color:#0b3a42}
+.world h1{color:#0b3a42}.world h1 span:nth-child(4){color:#c23a08}.world .w-sub,.home .logo-tip .tag{color:#0b3a42!important}
