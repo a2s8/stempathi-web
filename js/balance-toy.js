@@ -9,7 +9,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PUZZLES = [[5, 3], [4, 2], [5, 4], [6, 1]]; // [x, cubes beside x]: x + 3 = 8, x + 2 = 6, x + 4 = 9, x + 1 = 7
   const MAX = 10, PER = 3, CX = 260, CY = 104, ARM = 170;
-  const st = { mode: 'findx', p: 0, a: 3, b: 8, x: 5, L: 3, R: 1 };
+  const st = { mode: 'level', p: 0, a: 3, b: 8, x: 5, L: 3, R: 1 };
   let ang = 0, vel = 0, target = 0, raf = null, open = 0, openT = 0;
 
   function cube(x, y, s) {
@@ -76,6 +76,7 @@
         level ? eq.textContent + '. The scale is level.' : 'The left side is lighter. Do the same on both pans to keep it level.');
     } else {
       left = st.L; right = st.R; diff = right - left;
+      eq.textContent = left + (diff === 0 ? ' = ' : diff < 0 ? ' > ' : ' < ') + right;
       read.textContent = st.L + ' and ' + st.R + ' — ' + (diff === 0 ? 'Level! Both sides match.' : diff < 0 ? 'The left side is heavier.' : 'The right side is heavier.');
     }
     target = Math.max(-MAX, Math.min(MAX, diff * PER));
@@ -103,5 +104,5 @@
     show('.toy-findx', st.mode === 'findx'); show('.toy-level', st.mode === 'level');
     open = openT = 0; update();
   }));
-  load(0); update();
+  show('.toy-findx', false); show('.toy-level', true); load(0); update();
 })();
