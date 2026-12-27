@@ -23,13 +23,29 @@
   <url><loc>https://stempathi.sripathi.one/terms/</loc><lastmod>2026-11-27</lastmod>
   </url>
   <url><loc>https://stempathi.sripathi.one/get/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/solve-for-x-with-a-balance/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/regrouping-with-blocks/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/negative-numbers-for-kids/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/solve-for-x-with-a-balance/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/solve-for-x-with-a-balance.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/regrouping-with-blocks/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/regrouping-with-blocks.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/negative-numbers-for-kids/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/negative-numbers-for-kids.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://stempathi.sripathi.one/balance-scale-math-apps/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/balance-scale-worksheet/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/place-value-blocks/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/number-bonds-to-10/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/singapore-math-at-home/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://stempathi.sripathi.one/math-manipulatives-online/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/balance-scale-worksheet/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/balance-scale-worksheet.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/place-value-blocks/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/place-value-blocks.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/number-bonds-to-10/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/number-bonds-to-10.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/singapore-math-at-home/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/singapore-math-at-home.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://stempathi.sripathi.one/math-manipulatives-online/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://stempathi.sripathi.one/img/og/math-manipulatives-online.jpg</image:loc></image:image>
+  </url>
 </urlset>
