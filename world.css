@@ -197,6 +197,10 @@
 .logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:0;top:-0.0128em;width:100%;height:1.3261em;background:url(/img/logo-true.webp?v=1) var(--x) 0/5.3913em 1.3261em no-repeat}
 .flip{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 13%);mask:linear-gradient(90deg,transparent 4%,#000 13%);transform-origin:38.8% 34%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.go{animation-delay:0s}
 @keyframes lm-flip{0%,100%{transform:none}8%{transform:scale(1.08,.9)}23%{transform:translateY(-.6em) rotate(95deg)}37%{transform:rotate(180deg) scale(1.1,.92)}44%,70%{transform:rotate(180deg)}85%{transform:translateY(-.4em) rotate(270deg)}99.9%{transform:rotate(360deg)}}
+/* light behind "EMpathi": it fades in under the T, so STEM stays one word */
+.logo-tip .word .hl{left:-.2em;right:.02em;top:-.03em;bottom:-.03em;border-radius:.24em;z-index:-1;background:#fff!important;filter:drop-shadow(0 .03em .07em #b0502a40);-webkit-mask:linear-gradient(90deg,transparent,#000 .32em);mask:linear-gradient(90deg,transparent,#000 .32em);animation:lm-mark .9s cubic-bezier(.4,0,.2,1) 1s both}.logo-tip .emw{isolation:isolate}
+.logo-fly.ink .word .hl{background:#c8f1e3!important;filter:none}
+@keyframes lm-mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 /* the app icon's seesaw, a gold bar on a blue metal triangle */
 .logo-tip .beamrow{height:50px;margin-top:5px}.logo-tip .beam{height:15px;border-radius:8px;background:linear-gradient(#b9740c,#fff0b0 13%,#ffd766 30%,#f3b02f 52%,#d98a12 76%,#ffd873 91%,#a8640a)!important;box-shadow:0 0 0 1px #8a5206,0 5px 8px #7a3a1a40}
 .logo-tip .fulcrum{top:13px;z-index:0;border:0!important;width:58px;height:37px;background:url(/img/logo-stand.svg?v=2) center/100% 100% no-repeat}
