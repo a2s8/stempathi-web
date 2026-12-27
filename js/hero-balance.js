@@ -13,7 +13,7 @@
     const on = s => blocks.filter(b => b.side === s && b.on && !b.neg), bal = () => blocks.filter(b => b.neg && b.on);
     const panAt = s => { const a = ang * Math.PI / 180, d = s ? 1 : -1; return [CX + d * ARM * Math.cos(a), CY + d * ARM * Math.sin(a)]; };
     function home(b) { // where this block rests now: stacked in its pan, or on the sand; a balloon pulls up on its pan until it is let go
-      if (b.neg) { const [px, py] = panAt(0), d = b.i ? 1 : -1; return b.on ? [px + d * 66, py + 62] : [px + d * 90, -900]; }
+      if (b.neg) { const [px, py] = panAt(0), d = b.i ? 1 : -1; return b.on ? [px + (PUZ[p][2] > 1 ? (b.i ? 42 : -50) : -36), py + 28] : [px + d * 90, -900]; } // it floats above x, tied to its top
       if (!b.on) { const i = blocks.filter(o => o.side === b.side && !o.on).indexOf(b); return [b.side ? 452 + (i % 2) * 54 : 190 - (i % 2) * 54, 336 - Math.floor(i / 2) * 50]; }
       const [px, py] = panAt(b.side), i = on(b.side).indexOf(b), r = Math.floor(i / 3), c = i % 3;
       if (b.side) { const n = Math.min(3, on(1).length - r * 3); return [px + (c - (n - 1) / 2) * 52, py + DROP - 26 - r * 50]; }
@@ -24,7 +24,9 @@
       pans.forEach((g, s) => { const [a, b] = panAt(s); g.setAttribute('transform', `translate(${a} ${b})`); });
       const [lx, ly] = panAt(0), off = on(0).length ? -48 : 0; xb._x = xb._x === undefined || reduce ? off : xb._x + (off - xb._x) * .18;
       xb.setAttribute('transform', `translate(${lx + xb._x} ${ly + DROP - XS / 2 - 2})`);
-      for (const b of blocks) { if (b !== drag) { const [hx, hy] = home(b); if (b.x === undefined || reduce) { b.x = hx; b.y = reduce ? hy : hy - 260 - blocks.indexOf(b) * 70; } else { const k = b.neg && !b.on ? .018 : .22; b.x += (hx - b.x) * k; b.y += (hy - b.y) * k; } } b.g.setAttribute('transform', `translate(${b.x} ${b.y})`); }
+      for (const b of blocks) { if (b !== drag) { const [hx, hy] = home(b); if (b.x === undefined || reduce) { b.x = hx; b.y = reduce ? hy : hy - 260 - blocks.indexOf(b) * 70; } else { const k = b.neg && !b.on ? .018 : .22; b.x += (hx - b.x) * k; b.y += (hy - b.y) * k; } } b.g.setAttribute('transform', `translate(${b.x} ${b.y})`);
+        if (b.neg) { const tx = b.on ? lx + xb._x - b.x : 5, ty = b.on ? ly + DROP - XS - 6 - b.y : 58; b.line.setAttribute('d', `M0 -2Q${b.on ? tx * .15 : -9} ${ty * .6} ${tx} ${ty}`); } }
+      $('hb-knot').style.display = bal().length ? '' : 'none';
     }
     const target = () => Math.max(-11, Math.min(11, (on(1).length - x - on(0).length + bal().length) * 4));
     function tick() {
@@ -39,7 +41,7 @@
       eq.textContent = done ? `x = ${r}` : (l ? `x + ${l}` : n ? `x − ${n}` : 'x') + (d ? ' ≠ ' : ' = ') + r;
       say.textContent = done ? `x is ${r}. You just did algebra!` : neg ? (d < 0 ? 'That side got heavier! Add a block on the right.' : d ? 'Too heavy on the right. Take one off.' : n < neg ? 'Level again! Now let the last balloon go.' : `Balloons are −1. They lift. Tap ${neg > 1 ? 'one' : 'it'} to let go.`) : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
       avik.src = done ? '/img/world/avik-cheer.webp' : '/img/hero/avik.webp';
-      svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done;
+      $('hb-num').textContent = done ? r : ''; svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done;
       for (const b of blocks) b.g.setAttribute('aria-label', b.neg ? 'Let one minus-one balloon go' : (b.on ? 'Take one block off the ' : 'Put one block back on the ') + (b.side ? 'right' : 'left') + ' side');
     }
     function used() { if (!touched) { touched = true; hand.remove(); } }
@@ -56,9 +58,11 @@
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); used(); flip(b, !b.on); } });
       blocks.push(b);
     }
-    function tie(i) { // a -1 balloon tied to the left pan
+    function tie(i) { // a -1 balloon tied to the x block, so x - 2 is one bundle
       const g = el('g', { class: 'hb-block', tabindex: 0, role: 'button' }, layer), b = { side: 0, on: true, neg: true, i, g };
-      el('image', { href: `/img/hero/balloon-${i ? 'blue' : 'red'}.webp`, x: -33, y: -44, width: 66, height: 140 }, g);
+b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+      const box = el('svg', { x: i ? -21 : -30, y: -79, width: 66, height: 81, viewBox: '0 0 66 81' }, g); // the balloon without its painted string
+      el('image', { href: `/img/hero/balloon-${i ? 'blue' : 'red'}.webp`, width: 66, height: 140 }, box);
       const go = e => { if (done || !b.on) return; e.preventDefault(); used(); g.setAttribute('tabindex', -1); flip(b, false); };
       g.addEventListener('pointerdown', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
       blocks.push(b);
