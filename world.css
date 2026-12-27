@@ -194,8 +194,8 @@
 @media(max-width:640px){.w-talk.won #hb-eq{display:none}#hb-get{display:block;width:max-content;padding:4px 0 12px;margin:0 0 -12px}}
 /* the wordmark in the sripathi.one glass; the i is an upside-down "!" that flips over */
 .logo-tip .word{font-size:clamp(60px,min(8.4vw,14vh),112px);padding-top:.08em;margin-bottom:.12em}
-.logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:0;top:-0.0128em;width:100%;height:1.3261em;background:url(/img/logo-true.webp?v=1) var(--x) 0/5.3913em 1.3261em no-repeat}
-.flip{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 13%);mask:linear-gradient(90deg,transparent 4%,#000 13%);transform-origin:38.8% 34%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.go{animation-delay:0s}
+.logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:0;top:-0.0128em;width:100%;height:1.3261em;background:url(/img/logo-true.webp?v=2) var(--x) 0/5.3913em 1.3261em no-repeat}
+.flip{transform-origin:38.8% 34%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.replay{animation-delay:0s}
 @keyframes lm-flip{0%,100%{transform:none}8%{transform:scale(1.08,.9)}23%{transform:translateY(-.6em) rotate(95deg)}37%{transform:rotate(180deg) scale(1.1,.92)}44%,70%{transform:rotate(180deg)}85%{transform:translateY(-.4em) rotate(270deg)}99.9%{transform:rotate(360deg)}}
 /* light behind "EMpathi": it fades in under the T, so STEM stays one word */
 .logo-tip .word .hl{left:-.2em;right:.02em;top:-.03em;bottom:-.03em;border-radius:.24em;z-index:-1;background:#fff!important;filter:drop-shadow(0 .03em .07em #b0502a40);-webkit-mask:linear-gradient(90deg,transparent,#000 .32em);mask:linear-gradient(90deg,transparent,#000 .32em);animation:lm-mark .9s cubic-bezier(.4,0,.2,1) 1s both}.logo-tip .emw{isolation:isolate}
@@ -208,3 +208,8 @@
 /* a bright morning sky, so light comes through the glass */
 .world{background:linear-gradient(#fff6ee 0,#ffe9db 26%,#fbe3da 40%,#c9e8f3 58%,#8fd3ee 72%);color:#0b3a42}
 .world h1{color:#0b3a42}.world h1 span:nth-child(4){color:#c23a08}.world .w-sub,.home .logo-tip .tag{color:#0b3a42!important}
+/* the headline hops word by word once the logo has landed; a tap plays it again */
+.world h1 span{transform-origin:50% 100%;--d:1.9s;animation:pop .55s cubic-bezier(.2,1.5,.4,1) both,hop 1s ease-out var(--d)}.world h1 span:nth-child(2){--d:2.06s;animation-delay:.1s,var(--d)}.world h1 span:nth-child(3){--d:2.22s;animation-delay:.2s,var(--d)}.world h1 span:nth-child(4){--d:2.38s;animation-delay:.3s,var(--d)}
+.world h1{cursor:pointer}.world h1.hop span{animation:hop 1s ease-out calc(var(--d) - 1.9s)}
+@keyframes hop{0%,100%{transform:none}12%{transform:scale(1.1,.8)}34%{transform:translateY(-.26em) scale(.95,1.08) rotate(-4deg)}54%{transform:scale(1.12,.82)}70%{transform:translateY(-.1em) scale(.98,1.04) rotate(2deg)}84%{transform:scale(1.04,.95)}}
+@media(prefers-reduced-motion:reduce){.world h1 span,.world h1.hop span{animation:none}}

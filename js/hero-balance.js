@@ -132,8 +132,10 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       if (Math.abs(a) < .03 && Math.abs(v) < .2) { a = v = on = 0; } else on = requestAnimationFrame(rock);
       tip.style.setProperty('--tip', a.toFixed(2) + 'deg');
     };
-    const flip = () => { const n = tip.querySelector('.flip'); n.classList.add('go'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; };
+    const flip = () => { const n = tip.querySelector('.flip'); n.classList.add('replay'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; };
     tip.addEventListener('click', () => { if (!tip.classList.contains('docked')) flip(); }); addEventListener('mathsolved', flip);
+    const h1 = document.getElementById('h1'), hop = () => { const w = [...h1.children]; h1.classList.add('hop'); w.forEach(n => n.style.animation = 'none'); h1.offsetWidth; w.forEach(n => n.style.animation = ''); };
+    h1.addEventListener('click', hop); addEventListener('mathsolved', hop);
     const push = (e, f) => { const r = tip.querySelector('.word').getBoundingClientRect(); v += Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)) * f; if (!on) { t0 = performance.now(); on = requestAnimationFrame(rock); } };
     tip.addEventListener('pointerdown', e => push(e, 75));
     tip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') push(e, 40); });
