@@ -160,3 +160,5 @@ h2.h3{font-size:1.17em;margin:0 0 6px}
 }
 @media(max-width:760px){header nav{padding:4px 0;gap:12px}}
 @media(max-width:760px){header nav{position:static}.js header nav ul{left:0;right:0}}
+a.soon-chip.ask-ios{cursor:pointer;text-decoration:none;border-style:solid;color:var(--ink)}a.soon-chip.ask-ios:hover,a.soon-chip.ask-ios:focus-visible{text-decoration:underline}.hero2 a.soon-chip.ask-ios,#join a.soon-chip.ask-ios{color:#fff}
+#join .button.ghost{color:#fff;border-color:rgba(255,255,255,.55)}#join .button.ghost:hover{background:rgba(255,255,255,.14)}
