@@ -70,7 +70,7 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
     }
     function load(i) { p = i % PUZ.length; x = PUZ[p][0]; layer.textContent = ''; blocks = []; for (let k = 0; k < PUZ[p][1]; k++) add(0); const n = PUZ[p][2] || 0; for (let k = 0; k < x + PUZ[p][1]; k++) add(1, k < x + PUZ[p][1] - n); for (let k = 0; k < n; k++) tie(k); xb._x = undefined; read(); place(); wake(); }
     next.addEventListener('click', () => { load(p + 1); });
-    load(0);
+    load(+svg.dataset.start || 0);
   }
   // Island journey: scrolling paddles the kayak across the sea; the page holds still and each lesson pops up opposite its island
   const sec = document.getElementById('path');
@@ -78,7 +78,7 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
     sec.classList.add('on');
     const track = sec.querySelector('.track'), stops = [...sec.querySelectorAll('.stop')], boat = sec.querySelector('.boat'), legs = [...sec.querySelectorAll('.legs button')];
     const paths = sec.querySelectorAll('.route path'), wake = sec.querySelector('#wake rect'), last = stops.length - 1;
-    let W = 0, H = 0, now = null, raf = 0;
+    let W = 0, H = 0, now = null, raf = 0, swipe = null, grab = null;
     const sea = x => H * (W > 760 ? .79 : .35) + Math.sin(x / W * Math.PI * 2) * H * (W > 760 ? .05 : .035); // the route's height at any point of the sea
     const rest = t => { const i = Math.min(last - 1, Math.floor(t)), f = Math.max(0, Math.min(1, (t - i - .32) / .36)); return i + f * f * (3 - 2 * f); }; // it waits at each island
     const draw = () => {
@@ -87,8 +87,8 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       paths.forEach(p => p.setAttribute('d', d)); if (was !== W) now = null; cancelAnimationFrame(raf); go();
     };
     const go = () => {
-      const r = sec.getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / (r.height - H))) * last, want = rest(t);
-      now = now === null ? want : now + (want - now) * .16;
+      const r = sec.getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / (r.height - H))) * last, want = swipe === null ? rest(t) : swipe;
+      now = now === null ? want : now + (want - now) * (grab ? .5 : .16);
       if (Math.abs(want - now) < .0008) now = want;
       const x = (now + .5) * W, lean = Math.max(-9, Math.min(4, (sea(x + 20) - sea(x - 20)) * .8)), at = Math.round(now);
       track.style.transform = `translate3d(${-now * W}px,0,0)`; wake.setAttribute('width', x);
@@ -97,7 +97,22 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       sec.dataset.at = at; legs.forEach((b, i) => i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
       raf = now !== want ? requestAnimationFrame(go) : 0;
     };
-    legs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - H) * i / last, behavior: 'smooth' })));
+    const sail = (i, behavior) => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - H) * i / last, behavior });
+    legs.forEach((b, i) => b.addEventListener('click', () => sail(i, 'smooth')));
+    // a sideways swipe paddles too: the path follows the finger, then settles at an island; up and down still scrolls the page
+    const stage = sec.querySelector('.stage'), kick = () => { if (!raf) raf = requestAnimationFrame(go); };
+    stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.isPrimary) grab = { x: e.clientX, y: e.clientY, id: e.pointerId, from: now, t: e.timeStamp, on: false }; });
+    stage.addEventListener('pointermove', e => {
+      if (!grab || e.pointerId !== grab.id) return; const dx = e.clientX - grab.x;
+      if (!grab.on && (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - grab.y))) return;
+      grab.on = true; const at = grab.from - dx / W; swipe = at < 0 ? at * .25 : at > last ? last + (at - last) * .25 : at; kick();
+    });
+    const land = e => {
+      if (!grab || e.pointerId !== grab.id) return; const g = grab, dx = e.clientX - g.x; grab = null; if (!g.on) return;
+      const home = Math.round(g.from), flick = Math.abs(dx) > W * .13 || (Math.abs(dx) > 24 && e.timeStamp - g.t < 400), to = e.type === 'pointercancel' || !flick ? home : Math.max(0, Math.min(last, home - Math.sign(dx)));
+      const b = sec.getBoundingClientRect(), held = b.top <= 1 && b.bottom >= H - 1; swipe = null; sail(to, held ? 'instant' : 'smooth'); kick(); // while the page is held, the scroll catches up unseen
+    };
+    stage.addEventListener('pointerup', land); stage.addEventListener('pointercancel', land);
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
     addEventListener('resize', draw); draw(); if (window.ResizeObserver) new ResizeObserver(draw).observe(sec.querySelector('.stage')); // phones: the stage grows when the browser bar slides away
   }

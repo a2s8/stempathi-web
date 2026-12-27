@@ -1,0 +1,10 @@
+/* the "math, explained" pages */
+.learn .play{position:relative;margin:22px 0 28px;padding:16px 12px 10px;border-radius:28px;background:linear-gradient(#8fd3ee,#bfe9ee 34%,#f3e3c3 60%,#f0dcb4);overflow:hidden}
+.learn .play .w-game{margin:0 auto;width:min(560px,100%)}.learn .play .w-talk{position:static;left:auto;transform:none;margin:0 auto 8px;width:fit-content;max-width:100%}
+.learn #hb-avik{position:absolute;left:14px;bottom:10px;height:170px;width:auto}
+.learn ol li,.learn ul li{margin:8px 0}
+.steps2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.steps2.three{grid-template-columns:repeat(3,1fr)}
+.step{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}.step svg{width:100%;height:auto;display:block}.step figcaption{margin-top:10px;font-size:16px;line-height:1.45;color:var(--ink)}
+.shots{display:flex;gap:18px;flex-wrap:wrap}.shot{margin:18px 0;width:210px}.shot img{width:100%;height:auto;border:5px solid #0d2524;border-radius:24px;display:block}.shot figcaption{margin-top:8px;font-size:15px}
+@media(max-width:640px){.steps2,.steps2.three{grid-template-columns:1fr}.step svg{max-width:280px;margin:auto}.learn #hb-avik{height:104px;left:4px}.shots{flex-wrap:nowrap;overflow-x:auto}.shots .shot{flex:0 0 190px}}
+.learn{--ink2:#0b3a42}

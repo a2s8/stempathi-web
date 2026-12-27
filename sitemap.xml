@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://stempathi.sripathi.one/</loc><lastmod>2026-11-27</lastmod>
+  <url><loc>https://stempathi.sripathi.one/</loc><lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://stempathi.sripathi.one/img/k3-scale-20261118.webp</image:loc></image:image>
     <image:image><image:loc>https://stempathi.sripathi.one/img/store/frame-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://stempathi.sripathi.one/img/k8-hundreds-20261110.jpg</image:loc></image:image>
@@ -10,11 +10,11 @@
   </url>
   <url><loc>https://stempathi.sripathi.one/curriculum/</loc><lastmod>2026-12-07</lastmod>
   </url>
-  <url><loc>https://stempathi.sripathi.one/how-it-teaches/</loc><lastmod>2026-11-27</lastmod>
+  <url><loc>https://stempathi.sripathi.one/how-it-teaches/</loc><lastmod>2026-12-27</lastmod>
   </url>
-  <url><loc>https://stempathi.sripathi.one/faq/</loc><lastmod>2026-11-27</lastmod>
+  <url><loc>https://stempathi.sripathi.one/faq/</loc><lastmod>2026-12-27</lastmod>
   </url>
-  <url><loc>https://stempathi.sripathi.one/choosing-a-math-app/</loc><lastmod>2026-11-27</lastmod>
+  <url><loc>https://stempathi.sripathi.one/choosing-a-math-app/</loc><lastmod>2026-12-27</lastmod>
   </url>
   <url><loc>https://stempathi.sripathi.one/support/</loc><lastmod>2026-11-27</lastmod>
   </url>
@@ -22,5 +22,8 @@
   </url>
   <url><loc>https://stempathi.sripathi.one/terms/</loc><lastmod>2026-11-27</lastmod>
   </url>
-  <url><loc>https://stempathi.sripathi.one/get/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/get/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/solve-for-x-with-a-balance/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/regrouping-with-blocks/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://stempathi.sripathi.one/negative-numbers-for-kids/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
