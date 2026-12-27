@@ -101,3 +101,5 @@
  .w-palm{display:none}.w-avik{height:172px;left:10px;bottom:6px}.w-play{padding-bottom:58px}}
 #hb-eq,#hb-next{flex:none}.w-game{width:min(660px,74vh,100%)}
 @media(max-width:640px){.w-game{width:100%}}
+@media(min-width:641px) and (max-width:1700px){.w-float.f2{display:none}}
+@media(max-width:640px){.isle{padding-bottom:46px}}
