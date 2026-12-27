@@ -5,15 +5,16 @@
   const svg = document.getElementById('hb');
   if (svg) {
     const $ = id => document.getElementById(id), say = $('hb-say'), eq = $('hb-eq'), avik = $('hb-avik'), next = $('hb-next');
-    const PUZ = [[3, 2], [4, 1], [2, 3]]; // [x, blocks beside x]
+    const PUZ = [[3, 2], [5, 0, 2], [4, 1], [6, 0, 1], [2, 3]]; // [x, +1 blocks beside x, -1 balloons tied to x]
     const CX = 320, CY = 62, ARM = 176, DROP = 150, S = 50, XS = 74;
     let p = 0, x = 3, blocks = [], ang = 0, vel = 0, raf = 0, done = false, touched = false, drag = null;
     const layer = $('hb-blocks'), beam = $('hb-beam'), pans = [$('hb-panL'), $('hb-panR')], xb = $('hb-x'), hand = $('hb-hand');
     const el = (n, a, par) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (par) par.appendChild(e); return e; };
-    const on = s => blocks.filter(b => b.side === s && b.on);
+    const on = s => blocks.filter(b => b.side === s && b.on && !b.neg), bal = () => blocks.filter(b => b.neg && b.on);
     const panAt = s => { const a = ang * Math.PI / 180, d = s ? 1 : -1; return [CX + d * ARM * Math.cos(a), CY + d * ARM * Math.sin(a)]; };
-    function home(b) { // where this block rests now: stacked in its pan, or on the sand
-      if (!b.on) { const i = blocks.filter(o => o.side === b.side && !o.on).indexOf(b); return [b.side ? 452 + (i % 2) * 54 : 190 - (i % 2) * 54, 396 - Math.floor(i / 2) * 50]; }
+    function home(b) { // where this block rests now: stacked in its pan, or on the sand; a balloon pulls up on its pan until it is let go
+      if (b.neg) { const [px, py] = panAt(0), d = b.i ? 1 : -1; return b.on ? [px + d * 66, py + 62] : [px + d * 90, -900]; }
+      if (!b.on) { const i = blocks.filter(o => o.side === b.side && !o.on).indexOf(b); return [b.side ? 452 + (i % 2) * 54 : 190 - (i % 2) * 54, 336 - Math.floor(i / 2) * 50]; }
       const [px, py] = panAt(b.side), i = on(b.side).indexOf(b), r = Math.floor(i / 3), c = i % 3;
       if (b.side) { const n = Math.min(3, on(1).length - r * 3); return [px + (c - (n - 1) / 2) * 52, py + DROP - 26 - r * 50]; }
       return [px + 22 + (i % 2) * 52 - (on(0).length > 1 ? 4 : 0), py + DROP - 26 - Math.floor(i / 2) * 50];
@@ -23,9 +24,9 @@
       pans.forEach((g, s) => { const [a, b] = panAt(s); g.setAttribute('transform', `translate(${a} ${b})`); });
       const [lx, ly] = panAt(0), off = on(0).length ? -48 : 0; xb._x = xb._x === undefined || reduce ? off : xb._x + (off - xb._x) * .18;
       xb.setAttribute('transform', `translate(${lx + xb._x} ${ly + DROP - XS / 2 - 2})`);
-      for (const b of blocks) { if (b !== drag) { const [hx, hy] = home(b); if (b.x === undefined || reduce) { b.x = hx; b.y = hy; } else { b.x += (hx - b.x) * .22; b.y += (hy - b.y) * .22; } } b.g.setAttribute('transform', `translate(${b.x} ${b.y})`); }
+      for (const b of blocks) { if (b !== drag) { const [hx, hy] = home(b); if (b.x === undefined || reduce) { b.x = hx; b.y = reduce ? hy : hy - 260 - blocks.indexOf(b) * 70; } else { const k = b.neg && !b.on ? .018 : .22; b.x += (hx - b.x) * k; b.y += (hy - b.y) * k; } } b.g.setAttribute('transform', `translate(${b.x} ${b.y})`); }
     }
-    const target = () => Math.max(-11, Math.min(11, (on(1).length - x - on(0).length) * 4));
+    const target = () => Math.max(-11, Math.min(11, (on(1).length - x - on(0).length + bal().length) * 4));
     function tick() {
       const t = target(); if (reduce) ang = t; else { vel = (vel + (t - ang) * .06) * .86; ang += vel; }
       place();
@@ -34,18 +35,18 @@
     }
     const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
     function read() {
-      const l = on(0).length, r = on(1).length, d = r - x - l; done = !l && !d;
-      eq.textContent = done ? `x = ${r}` : (l ? `x + ${l}` : 'x') + (d ? ' ≠ ' : ' = ') + r;
-      say.textContent = done ? `x is ${r}. You just did algebra!` : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
-      avik.src = done ? '/img/world/avik-cheer.webp' : '/img/world/avik-wave.webp';
-      svg.classList.toggle('won', done); next.hidden = !done;
-      for (const b of blocks) b.g.setAttribute('aria-label', (b.on ? 'Take one block off the ' : 'Put one block back on the ') + (b.side ? 'right' : 'left') + ' side');
+      const l = on(0).length, n = bal().length, r = on(1).length, d = r - x - l + n, neg = PUZ[p][2]; done = !l && !n && !d;
+      eq.textContent = done ? `x = ${r}` : (l ? `x + ${l}` : n ? `x − ${n}` : 'x') + (d ? ' ≠ ' : ' = ') + r;
+      say.textContent = done ? `x is ${r}. You just did algebra!` : neg ? (d < 0 ? 'That side got heavier! Add a block on the right.' : d ? 'Too heavy on the right. Take one off.' : n < neg ? 'Level again! Now let the last balloon go.' : `Balloons are −1. They lift. Tap ${neg > 1 ? 'one' : 'it'} to let go.`) : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
+      avik.src = done ? '/img/world/avik-cheer.webp' : '/img/hero/avik.webp';
+      svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done;
+      for (const b of blocks) b.g.setAttribute('aria-label', b.neg ? 'Let one minus-one balloon go' : (b.on ? 'Take one block off the ' : 'Put one block back on the ') + (b.side ? 'right' : 'left') + ' side');
     }
     function used() { if (!touched) { touched = true; hand.remove(); } }
     function flip(b, to) { if (done) return; b.on = to; read(); wake(); }
     const pt = e => { const m = svg.getScreenCTM().inverse(); return [e.clientX * m.a + m.e, e.clientY * m.d + m.f]; };
-    function add(side) {
-      const g = el('g', { class: 'hb-block', tabindex: 0, role: 'button' }, layer), b = { side, on: true, g };
+    function add(side, on = true) {
+      const g = el('g', { class: 'hb-block', tabindex: 0, role: 'button' }, layer), b = { side, on, g };
       el('image', { href: '/img/world/cube.webp', x: -S / 2, y: -S / 2 - 3, width: S, height: S + 6 }, g);
       const t = el('text', { y: 11, 'text-anchor': 'middle', 'font-size': 21 }, g); t.textContent = '+1';
       g.addEventListener('pointerdown', e => { if (done || drag) return; e.preventDefault(); used(); const q = pt(e); drag = b; b.pid = e.pointerId; b.dx = b.x - q[0]; b.dy = b.y - q[1]; b.sx = b.x; b.sy = b.y; g.classList.add('held'); wake(); });
@@ -55,7 +56,14 @@
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); used(); flip(b, !b.on); } });
       blocks.push(b);
     }
-    function load(i) { p = i % PUZ.length; x = PUZ[p][0]; layer.textContent = ''; blocks = []; for (let k = 0; k < PUZ[p][1]; k++) add(0); for (let k = 0; k < x + PUZ[p][1]; k++) add(1); xb._x = undefined; read(); place(); wake(); }
+    function tie(i) { // a -1 balloon tied to the left pan
+      const g = el('g', { class: 'hb-block', tabindex: 0, role: 'button' }, layer), b = { side: 0, on: true, neg: true, i, g };
+      el('image', { href: `/img/hero/balloon-${i ? 'blue' : 'red'}.webp`, x: -33, y: -44, width: 66, height: 140 }, g);
+      const go = e => { if (done || !b.on) return; e.preventDefault(); used(); g.setAttribute('tabindex', -1); flip(b, false); };
+      g.addEventListener('pointerdown', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      blocks.push(b);
+    }
+    function load(i) { p = i % PUZ.length; x = PUZ[p][0]; layer.textContent = ''; blocks = []; for (let k = 0; k < PUZ[p][1]; k++) add(0); const n = PUZ[p][2] || 0; for (let k = 0; k < x + PUZ[p][1]; k++) add(1, k < x + PUZ[p][1] - n); for (let k = 0; k < n; k++) tie(k); xb._x = undefined; read(); place(); wake(); }
     next.addEventListener('click', () => { load(p + 1); });
     load(0);
   }
@@ -98,7 +106,6 @@
 
   // The wordmark is a seesaw: push either end and it rocks back to level
   const tip = document.querySelector('.logo-tip');
-  seen(tip, 15);
   if (tip && !reduce) {
     let a = 0, v = 0, on = 0, t0 = 0;
     const rock = t => {
@@ -110,5 +117,20 @@
     const push = (e, f) => { const r = tip.querySelector('.word').getBoundingClientRect(); v += Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)) * f; if (!on) { t0 = performance.now(); on = requestAnimationFrame(rock); } };
     tip.addEventListener('pointerdown', e => push(e, 75));
     tip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') push(e, 40); });
+  }
+
+  // The logo flies from the first screen into the top bar, at the speed of the scroll so it never covers the headline
+  const slot = document.querySelector('.logo-slot'), wm = document.querySelector('header .wm');
+  if (tip && slot && wm && !reduce) {
+    const word = tip.querySelector('.word'), home = document.body;
+    const place = () => {
+      const s = slot.getBoundingClientRect(), b = wm.getBoundingClientRect(), h = tip.offsetHeight, y0 = s.top + scrollY, x0 = s.left + (s.width - tip.offsetWidth) / 2;
+      const p = Math.max(0, Math.min(1, scrollY / Math.max(120, y0 + h - b.bottom - 14))), k = parseFloat(getComputedStyle(wm).fontSize) / parseFloat(getComputedStyle(word).fontSize), y1 = b.top + (b.height - word.offsetHeight * k) / 2;
+      tip.style.transform = `translate(${x0 + (b.left - x0) * p}px,${y0 + (y1 - y0) * p}px) scale(${1 + (k - 1) * p})`;
+      tip.style.setProperty('--off', Math.max(0, 1 - p * 2.6)); tip.classList.toggle('ink', p > .8); tip.classList.toggle('in', p === 1); home.classList.toggle('flying', p < 1);
+    };
+    const measure = () => { slot.style.height = tip.offsetHeight + 'px'; place(); };
+    slot.style.height = tip.offsetHeight + 'px'; home.append(tip); tip.classList.add('logo-fly'); tip.style.left = tip.style.top = 0;
+    addEventListener('scroll', place, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure); measure(); if (document.fonts) document.fonts.ready.then(measure);
   }
 })();
