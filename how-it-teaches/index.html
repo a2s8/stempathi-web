@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="/site.css?v=20261128h">
+<link rel="stylesheet" href="/site.css?v=20261128h"><link rel="stylesheet" href="/toy.css?v=20261227a">
 <title>How Kids Learn Math Hands-on, from Counting to Algebra | STEMpathi</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/img/icon-64.png?v=20261113"><link rel="apple-touch-icon" href="/img/apple-touch-icon-180.png">
 <meta name="description" content="How STEMpathi teaches math to kids 5–11: real pieces first, then pictures, then numbers. Place value with tens and ones, and algebra on a balance scale, with research.">
 <link rel="canonical" href="https://stempathi.sripathi.one/how-it-teaches/">
@@ -29,6 +29,21 @@
 <h2>2. A balance scale for the equal sign</h2>
 <p>Many children read "=" as "the answer comes next". Research links a clear sense of the equal sign as "both sides have the same value" to success with equations<sup><a href="#ref-knuth">[4]</a></sup>. STEMpathi makes that meaning physical: every equation is a balance, and whatever you do to one pan you do to the other.</p>
 <p>The balance model has limits, for example with negative numbers<sup><a href="#ref-vlassis">[5]</a></sup>. STEMpathi shows negative values as balloons that pull a pan up, so a positive cube and a negative balloon cancel, and the model keeps working.</p>
+<div class="try2 toybox" id="try"><div><h3>Now make it level.</h3><p class="lead">Add or take away cubes until both sides match.</p>
+<div class="toy-tabs" role="tablist" aria-label="Choose a puzzle"><button type="button" role="tab" data-mode="findx" aria-selected="false">Find x</button><button type="button" role="tab" data-mode="level" aria-selected="true">Make it level</button></div>
+<p class="toy-eq" aria-hidden="true">3 &gt; 1</p>
+<div class="toy-btns toy-findx" role="group" aria-label="Find x controls">
+<button type="button" data-a="both-">Take 1 from both pans</button><button type="button" data-a="both+" class="ghost">Put 1 back on both</button><button type="button" data-a="left-" class="ghost">Take 1 from the left only</button><button type="button" data-a="left+" hidden>Put it back on the left</button><button type="button" data-a="next" hidden>Try another</button><button type="button" data-a="restart" class="ghost">Start over</button></div>
+<div class="toy-btns toy-level" role="group" aria-label="Make it level controls" hidden>
+<button type="button" data-a="L+" aria-label="Add one cube to the left pan">+1 left</button><button type="button" data-a="L-" aria-label="Take one cube from the left pan">−1 left</button><button type="button" data-a="R+" aria-label="Add one cube to the right pan">+1 right</button><button type="button" data-a="R-" aria-label="Take one cube from the right pan">−1 right</button><button type="button" data-a="level0" class="ghost" aria-label="Start over with 3 cubes left and 1 right">Start over</button></div>
+<p class="toy-read" aria-live="polite"></p></div>
+<svg id="toy-svg" class="toy" viewBox="0 0 520 380" aria-hidden="true" focusable="false">
+<defs><filter id="toy-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#173d40" flood-opacity=".18"/></filter></defs>
+<ellipse cx="260" cy="350" rx="120" ry="10" fill="#000" fill-opacity=".07"/>
+<g filter="url(#toy-sh)"><rect x="180" y="322" width="160" height="22" rx="11" fill="#f1ece0" stroke="#1f7a74" stroke-width="3"/><rect x="249" y="112" width="22" height="214" rx="9" fill="#f6f1e6" stroke="#e2dbc9"/></g>
+<g id="beam" filter="url(#toy-sh)"><rect x="80" y="96" width="360" height="16" rx="8" fill="#f6f1e6" stroke="#d9d2c0"/></g>
+<circle cx="260" cy="104" r="21" fill="#1f7a74"/><circle cx="260" cy="104" r="9" fill="#0d2524"/>
+<g id="panL"></g><g id="panR"></g></svg></div>
 <h2>3. A learning path, not a pile of drills</h2>
 <p>The journey is a row of islands in learning order. Each island builds on the one before, in the spirit of the learning-trajectories approach of Clements and Sarama<sup><a href="#ref-cs">[2]</a></sup>: a goal, a sequence of steps that most children pass through, and activities for each step. Our sequence is our own design, informed by that work and by the standards below; it is not an endorsement by the authors.</p>
 <div class="table-wrap"><table><caption>Islands, grade bands and skills (Common Core codes<sup><a href="#ref-ccss">[6]</a></sup>)</caption>
@@ -56,4 +71,4 @@
 <li id="ref-ccss">Common Core State Standards Initiative (2010). <cite>Common Core State Standards for Mathematics</cite>. Standard codes are cited; the descriptions on this site are our own wording.</li>
 </ol></div></main>
 <footer><div class="wrap"><div class="row"><div><strong style="color:var(--ink)">STEMpathi: Hands-on Math</strong><br>Made by Sripathi.One<br>© 2026 Sripathi.One. All rights reserved.</div><ul><li><a href="/">Home</a></li><li><a href="/how-it-teaches/">How it teaches</a></li><li><a href="/curriculum/">Curriculum map</a></li><li><a href="/faq/">Parent FAQ</a></li><li><a href="/choosing-a-math-app/">Choosing a math app</a></li><li><a href="/get/">Get the app</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/support/">Support</a></li><li><a href="/terms/">Terms</a></li><li><a href="https://sripathi.one">Sripathi.One</a></li></ul></div><p style="margin-top:18px;max-width:80ch">This site has no cookies, analytics or tracking scripts. Google Play is a trademark of Google LLC.</p></div></footer>
-<script src="/js/menu.js?v=20261128h" defer></script></body></html>
+<script src="/js/balance-toy.js?v=20261226b" defer></script><script src="/js/menu.js?v=20261128h" defer></script></body></html>

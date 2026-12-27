@@ -96,13 +96,6 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
     addEventListener('resize', draw); draw();
   }
-  // Things that wait until they are seen
-  const seen = (el, by) => {
-    if (!el || reduce || !('IntersectionObserver' in window)) return;
-    el.classList.add('wait');
-    new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { el.classList.remove('wait'); o.disconnect(); } }, { rootMargin: `0px 0px -${by}% 0px` }).observe(el);
-  };
-  seen(document.getElementById('big'), 25); seen(document.querySelector('.phys ul'), 22);
 
   // The wordmark is a seesaw: push either end and it rocks back to level
   const tip = document.querySelector('.logo-tip');

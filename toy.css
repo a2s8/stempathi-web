@@ -1,0 +1,17 @@
+/* the level puzzle, moved here from the home page */
+.try2{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.toy{width:100%;height:auto;background:#fff;border-radius:32px;box-shadow:0 18px 40px rgba(23,61,64,.12)}
+.toy-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.toy-btns button{min-height:48px;min-width:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--teal);color:#fff;font:600 16px Fredoka,Inter,sans-serif;cursor:pointer}
+.toy-btns button.ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal)}
+.toy-btns button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.toy-read{font-weight:700;font-size:18px;color:var(--ink);min-height:1.6em}
+@media(max-width:900px){.try2{grid-template-columns:1fr}}
+.toy-tabs{display:inline-flex;gap:6px;background:#efe8d8;border-radius:999px;padding:5px;margin:6px 0 4px}
+.toy-tabs button{min-height:48px;padding:8px 20px;border:0;border-radius:999px;background:transparent;font:600 16px Fredoka,Inter,sans-serif;color:var(--teal-dark);cursor:pointer}
+.toy-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(23,61,64,.15)}
+.toy-tabs button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.toy-eq{font-family:Fredoka,Inter,sans-serif;font-size:clamp(34px,4vw,46px);font-weight:600;color:var(--ink);margin:14px 0 2px;letter-spacing:.5px}
+.toy-btns button[hidden]{display:none}
+.toy-btns[hidden]{display:none}
+.toybox{background:#fff;border-radius:24px;padding:22px;margin:22px 0}.toybox h3{margin:0 0 6px}
