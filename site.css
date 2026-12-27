@@ -71,7 +71,7 @@ section{scroll-margin-top:88px}
 @font-face{font-family:"Fredoka";src:url("/fonts/Fredoka-Variable.ttf") format("truetype");font-weight:300 700;font-display:swap}
 .wm{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0;color:var(--ink)}
 .wm .em{background:#cdeee0;color:#175c50;border-radius:5px}
-.brand .wm{display:inline-block;line-height:1.52;width:5.573em;white-space:nowrap;overflow:hidden;vertical-align:middle;background:url(/img/logo-glass-bar.webp?v=7) 0 0/100% 100% no-repeat}.brand .wm,.brand .wm .em{color:transparent}.brand .wm .em{background:none}
+.brand .wm{display:inline-block;line-height:1.62;width:5.659em;white-space:nowrap;overflow:hidden;vertical-align:middle;background:url(/img/logo-glass-bar.webp?v=8) 0 0/100% 100% no-repeat}.brand .wm,.brand .wm .em{color:transparent}.brand .wm .em{background:none}
 .logo-motion{display:inline-flex;flex-direction:column;align-items:stretch;margin:0 0 22px;font-family:Fredoka,Inter,system-ui,sans-serif}
 .logo-motion .word{display:flex;align-items:flex-end;font-weight:600;font-size:clamp(46px,8vw,80px);line-height:1;color:var(--ink);white-space:nowrap}
 .logo-motion .emw{position:relative;display:inline-flex;align-items:flex-end}
