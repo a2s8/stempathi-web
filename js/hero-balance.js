@@ -55,6 +55,7 @@
       addEventListener('pointermove', e => { if (drag !== b || e.pointerId !== b.pid) return; const q = pt(e); b.x = q[0] + b.dx; b.y = q[1] + b.dy; });
       const up = e => { if (drag !== b || e.pointerId !== b.pid) return; drag = null; g.classList.remove('held'); const [a, c] = panAt(b.side), inPan = Math.abs(b.x - a) < 96 && b.y > c - 10 && b.y < c + DROP + 18; if (Math.hypot(b.x - b.sx, b.y - b.sy) > 14) flip(b, inPan); wake(); };
       addEventListener('pointerup', up); addEventListener('pointercancel', up);
+      g.addEventListener('touchstart', e => { if (!done) e.preventDefault(); }, { passive: false }); // a finger on a block drags the block, never the page
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); used(); flip(b, !b.on); } });
       blocks.push(b);
     }
