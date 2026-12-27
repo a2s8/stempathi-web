@@ -30,7 +30,7 @@
 #hb-eq{background:var(--ink2);color:#fff;border-radius:999px;padding:7px 20px;font-size:25px;font-weight:700;white-space:nowrap;min-width:128px;text-align:center}
 #hb{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
 #hb text{font-family:Fredoka,Inter,sans-serif;font-weight:700;pointer-events:none}
-.hb-block{cursor:grab;touch-action:none;outline:0}.hb-block text{fill:#063b24}
+.hb-block{display:block;cursor:grab;touch-action:none;outline:0}.hb-block text{fill:#063b24}
 .hb-block image{transition:transform .15s;transform-box:fill-box;transform-origin:center}
 .hb-block:hover image,.hb-block.held image{transform:scale(1.1)}.hb-block.held{cursor:grabbing;filter:drop-shadow(0 12px 8px rgba(0,0,0,.28))}
 .hb-block:focus-visible image{outline:4px solid #0b3a42;outline-offset:2px;border-radius:10px}
