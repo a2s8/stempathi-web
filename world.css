@@ -186,3 +186,4 @@
 /* the journey is sized by its own stage, which follows the browser bar as it slides away */
 .pop>img{height:min(52cqh,460px)}.duo img{height:min(37cqh,340px)}
 @media(max-width:760px){.on .boat{width:clamp(80px,14cqh,100px)}.isle{width:min(50vw,20cqh)}.pop>img{height:clamp(170px,63cqh - 126px,350px)}.duo img{height:clamp(96px,63cqh - 258px,250px)}.on .legs{bottom:max(14px,env(safe-area-inset-bottom))}.legs button{background:#1c2340}.path .legs button[aria-current]{background:#ffd84a}}
+.on .stage{touch-action:pan-y pinch-zoom}
