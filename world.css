@@ -131,3 +131,26 @@
 .big h3{font:700 clamp(22px,2.5vw,34px) Fredoka,Inter,sans-serif;color:#ffd84a;margin:16px 0 2px;white-space:nowrap}.big p{margin:0;font-size:17px;color:#fff}
 .big.wait li{transform:translateY(90px) scale(.7);opacity:0}
 @media(max-width:760px){.big ul{grid-template-columns:1fr 1fr;gap:26px 14px}.big img{border-width:4px;border-radius:22px}}
+/* physics: the wordmark is a seesaw you can push; four small scales tie a physical fact to the math */
+.phys{background:#0c5d78;color:#fff;border:0;padding:76px 0 60px;text-align:center}
+.logo-tip{padding:0;margin:0 0 26px;background:none;cursor:pointer;touch-action:manipulation}.logo-tip .logo-motion{margin:0!important;transform-origin:50% 0!important}
+.logo-tip .word{font-size:clamp(64px,11vw,150px);transform-origin:50% calc(100% + 15px);rotate:var(--tip,0deg)}.logo-tip .beam{height:10px;rotate:var(--tip,0deg)}.logo-tip .fulcrum{top:10px;border-left-width:18px;border-right-width:18px;border-bottom-width:24px}.logo-tip .beamrow{height:34px}
+.logo-tip.wait *{animation-play-state:paused!important}
+.phys h2{font:700 clamp(36px,5vw,64px)/1.04 Fredoka,Inter,sans-serif;color:#fff;margin:0 auto 12px}.phys .lead{color:#fff;max-width:36em;margin:0 auto 34px}
+.phys ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.phys li{margin:0;background:#0a4c63;border-radius:28px;padding:18px 14px 22px}
+.phys h3{font:600 clamp(18px,1.7vw,22px)/1.2 Fredoka,Inter,sans-serif;color:#fff;margin:8px 0 6px}.phys li p{margin:0;color:#fff;font-size:17px}.phys li .eqn{font:700 clamp(22px,2.3vw,30px)/1.2 Fredoka,Inter,sans-serif;color:#ffd84a}
+.mini{display:block;width:100%;height:auto;max-width:260px;margin:0 auto;overflow:visible}
+.arm{transform-origin:120px 35px;transform:rotate(var(--to));transition:transform 1.5s cubic-bezier(.3,2.1,.45,1) .5s}.arm .hang{transform:rotate(calc(var(--to)*-1));transition:inherit}
+.wait .arm{transform:rotate(var(--from))}.wait .arm .hang{transform:rotate(calc(var(--from)*-1))}
+.one,.box{transition:transform .7s cubic-bezier(.2,1.4,.4,1) .5s,opacity .4s 1s}.wait .one{transform:translateY(calc((var(--k) - 4.5)*(var(--k) - 4.5)*2px - 34px))}.wait .box{opacity:0}
+@media(max-width:900px){.phys ul{grid-template-columns:1fr 1fr;gap:12px}.phys li{border-radius:22px;padding:12px 8px 18px}.phys li p{font-size:16px}.logo-tip .logo-motion{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.arm,.arm .hang,.one,.box{transition:none}}
+/* one family of apps, standing on the brand's beam */
+.kin{text-align:center}.kin h2{font:700 clamp(34px,4.6vw,56px)/1.05 Fredoka,Inter,sans-serif;margin:0 auto 10px}.kin .lead{margin:0 auto 34px}
+.kin ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}.kin li{margin:0;padding:0 6px 22px}
+.kin img{width:min(170px,80%);height:auto;aspect-ratio:1;border-radius:26%;box-shadow:0 12px 26px rgba(20,50,50,.2)}.kin h3{font:700 clamp(21px,2.1vw,28px) Fredoka,Inter,sans-serif;margin:16px 0 4px}.kin li p{margin:0 auto 12px;font-size:17px;max-width:15em}
+.tagl{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#0d3b38;color:#fff;font:600 17px Fredoka,Inter,sans-serif;text-decoration:none}.tagl.soon{background:#f3dfb4;color:#3b2f10}
+.kinbeam{height:12px;border-radius:6px;background:#216d63;position:relative;margin:0 0 34px}.kinbeam:after{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);border:20px solid transparent;border-top:0;border-bottom:28px solid #216d63}
+@media(max-width:760px){.kin ul{grid-template-columns:1fr 1fr;gap:18px 8px}.kin li p{font-size:16px}}
+.joinart{display:block;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;object-position:left center;max-width:520px;margin:0 auto 18px;-webkit-mask:radial-gradient(ellipse farthest-side,#000 92%,transparent);mask:radial-gradient(ellipse farthest-side,#000 92%,transparent)}
+@media(min-width:1000px){#join .wrap{position:relative;padding-right:480px;min-height:440px}.joinart{position:absolute;right:0;top:50%;transform:translateY(-50%);width:460px;margin:0}}
