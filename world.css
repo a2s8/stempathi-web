@@ -157,10 +157,10 @@
 /* the logo opens the page, then shrinks into the top bar as you scroll */
 .logo-slot{margin:0 auto 10px;line-height:0}.logo-slot .logo-tip,.logo-fly{line-height:1}.logo-tip .tag{margin-top:2px;font-size:clamp(17px,1.7vw,22px);text-align:center;letter-spacing:0}
 .world h1{font-size:clamp(36px,5vw,70px);line-height:1;margin:0 auto 8px}
-.logo-fly{position:fixed;z-index:6;transform-origin:0 0;will-change:transform}.logo-fly .beamrow,.logo-fly .tag{opacity:var(--off,1)}
+.logo-fly{position:fixed;z-index:6;transform-origin:0 0;will-change:transform}.logo-fly .tag{opacity:var(--off,1)}
 .logo-fly .word,.logo-fly .hl,.logo-fly .emw .l{transition:color .25s,background-color .25s}
 .logo-fly.ink .word{color:#173d40}.logo-fly.ink .hl{background:#cdeee0}.logo-fly.ink .emw .l{color:#175c50}
-.logo-fly.in{visibility:hidden}.flying .brand .wm,.flying .brand small{opacity:0}.brand small{transition:opacity .3s}
+.logo-fly .beam{transition:background-color .25s}.logo-fly .fulcrum{transition:border-color .25s}.logo-fly.ink .beam{background:#1f7a74}.logo-fly.ink .fulcrum{border-bottom-color:#1f7a74}.logo-fly.docked{cursor:pointer}.logo-fly.docked .tag{visibility:hidden}.seesaw .brand .wm{display:inline-block;opacity:0;white-space:nowrap;overflow:hidden}.flying .brand small{opacity:0}.brand small{transition:opacity .3s}
 @media(min-width:641px){.w-game{width:min(620px,60vh,100%)}}
 /* the opening: balloons rise, cubes tumble in, blocks drop on the scale; when the puzzle is solved the balloons fly off */
 .logo-tip .word{font-size:clamp(60px,min(8vw,14vh),108px)}
@@ -177,3 +177,4 @@
 @media(prefers-reduced-motion:reduce){.w-float,.w-bal,.w-avik{animation:none}}
 @media(min-width:641px){.w-avik{position:relative;left:-34px;z-index:1}.w-talk{margin-left:14px}}
 @media(max-width:640px){.w-bal.yellow{display:none}}
+@media(min-width:761px) and (max-width:1000px){.home header nav li a{white-space:nowrap;font-size:14px;padding:0 7px}.home header nav ul{gap:4px}.home header .brand{flex-shrink:0}}

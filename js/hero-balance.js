@@ -123,13 +123,17 @@
   const slot = document.querySelector('.logo-slot'), wm = document.querySelector('header .wm');
   if (tip && slot && wm && !reduce) {
     const word = tip.querySelector('.word'), home = document.body;
-    const place = () => {
-      const s = slot.getBoundingClientRect(), b = wm.getBoundingClientRect(), h = tip.offsetHeight, y0 = s.top + scrollY, x0 = s.left + (s.width - tip.offsetWidth) / 2;
-      const p = Math.max(0, Math.min(1, scrollY / Math.max(120, y0 + h - b.bottom - 14))), k = parseFloat(getComputedStyle(wm).fontSize) / parseFloat(getComputedStyle(word).fontSize), y1 = b.top + (b.height - word.offsetHeight * k) / 2;
-      tip.style.transform = `translate(${x0 + (b.left - x0) * p}px,${y0 + (y1 - y0) * p}px) scale(${1 + (k - 1) * p})`;
-      tip.style.setProperty('--off', Math.max(0, 1 - p * 2.6)); tip.classList.toggle('ink', p > .8); tip.classList.toggle('in', p === 1); home.classList.toggle('flying', p < 1);
+    const tag = tip.querySelector('.tag'); let k = .3, high = 0;
+    const place = () => { // the whole seesaw, beam and all, ends in the bar beside the icon
+      const s = slot.getBoundingClientRect(), b = wm.getBoundingClientRect(), y0 = s.top + scrollY, x0 = s.left + (s.width - tip.offsetWidth) / 2;
+      const p = Math.max(0, Math.min(1, scrollY / Math.max(120, y0 + tip.offsetHeight - b.bottom - 14))), y1 = b.top + (b.height - high * k) / 2;
+      tip.style.transform = `translate(${x0 + (b.left + 4 - x0) * p}px,${y0 + (y1 - y0) * p}px) scale(${1 + (k - 1) * p})`;
+      tip.style.setProperty('--off', Math.max(0, 1 - p * 2.6)); tip.classList.toggle('ink', y0 + (y1 - y0) * p + word.offsetHeight * (1 + (k - 1) * p) * .55 < b.top + b.height / 2 + 32); tip.classList.toggle('docked', p === 1); home.classList.toggle('flying', p < 1);
     };
-    const measure = () => { slot.style.height = tip.offsetHeight + 'px'; place(); };
+    const measure = () => { slot.style.height = tip.offsetHeight + 'px'; high = tip.offsetHeight - tag.offsetHeight - 2; k = (innerWidth > 760 && innerWidth < 1000 ? 36 : 46) / high; wm.style.width = tip.offsetWidth * k + 8 + 'px'; place(); };
+    tip.addEventListener('click', () => { if (tip.classList.contains('docked')) scrollTo({ top: 0, behavior: 'smooth' }); });
+    home.classList.add('seesaw');
+    addEventListener('scroll', () => tip.getAnimations({ subtree: true }).forEach(a => { try { a.finish(); } catch (e) { /* endless ones keep playing */ } }), { passive: true, once: true }); // the opening never plays half way up
     slot.style.height = tip.offsetHeight + 'px'; home.append(tip); tip.classList.add('logo-fly'); tip.style.left = tip.style.top = 0;
     addEventListener('scroll', place, { passive: true }); addEventListener('resize', measure); addEventListener('load', measure); measure(); if (document.fonts) document.fonts.ready.then(measure);
   }
