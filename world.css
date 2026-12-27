@@ -175,5 +175,5 @@
 .home section{border-top:0;border-bottom:0}.home .wave{margin-top:-1px;margin-bottom:-1px;position:relative}
 .world .w-play{padding-bottom:64px}
 @media(min-width:761px){.stop{gap:11vw}.duo img{height:min(37vh,340px)}.on .stop{padding:140px 0 84px}}
-@media(max-width:640px){.world .w-play{padding-bottom:86px}.w-avik{bottom:52px}.shore{height:46px}.w-bal.red{bottom:120px}.w-bal.blue{bottom:155px}}
+@media(max-width:640px){.world .w-play{padding-bottom:86px}.w-avik{bottom:52px}.shore{height:46px}.w-bal.red{bottom:50px}.w-bal.blue{bottom:78px}}
 .legs button{white-space:nowrap}@media(max-width:420px){.legs button{padding:0 11px;font-size:14px}}
