@@ -144,7 +144,7 @@
 .logo-fly{position:fixed;z-index:6;transform-origin:0 0;will-change:transform}.logo-fly .tag{opacity:var(--off,1)}
 .logo-fly .word,.logo-fly .hl,.logo-fly .emw .l{transition:color .25s,background-color .25s}
 .logo-fly.ink .word{color:#173d40}.logo-fly.ink .hl{background:#cdeee0}.logo-fly.ink .emw .l{color:#175c50}
-.logo-fly .beam{transition:background-color .25s}.logo-fly .fulcrum{transition:border-color .25s}.logo-fly.ink .beam{background:#1f7a74}.logo-fly.ink .fulcrum{border-bottom-color:#1f7a74}.logo-fly.docked{cursor:pointer}.logo-fly.docked .tag{visibility:hidden}.seesaw .brand .wm{display:inline-block;opacity:0;white-space:nowrap;overflow:hidden}.flying .brand small{opacity:0}.brand small{transition:opacity .3s}
+.logo-fly.docked{cursor:pointer}.logo-fly.docked .tag{visibility:hidden}.seesaw .brand .wm{display:inline-block;opacity:0;white-space:nowrap;overflow:hidden}.flying .brand small{opacity:0}.brand small{transition:opacity .3s}
 @media(min-width:641px){.w-game{width:min(620px,60vh,100%)}}
 /* the opening: balloons rise, cubes tumble in, blocks drop on the scale; when the puzzle is solved the balloons fly off */
 .logo-tip .word{font-size:clamp(60px,min(8vw,14vh),108px)}
@@ -192,3 +192,16 @@
 #hb-get{display:inline-block;padding:12px 0;margin:-12px 0;color:#0b5d57;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;white-space:nowrap}
 #hb-get:hover{color:#0b3a42}#hb-get:focus-visible{outline:3px solid #0b3a42;outline-offset:-6px;border-radius:12px}
 @media(max-width:640px){.w-talk.won #hb-eq{display:none}#hb-get{display:block;width:max-content;padding:4px 0 12px;margin:0 0 -12px}}
+/* the wordmark in tube glass on the app icon's seesaw, a gold bar on a blue metal triangle. The i is an upside-down "!" that flips over when something goes well */
+.logo-tip .word .l{color:transparent!important;height:1em;flex:none}.logo-tip .word .l:not(.li):before,.flip{content:"";position:absolute;left:-0.1196em;top:-0.0128em;width:var(--w);height:1.1957em;background:url(/img/logo-glass.webp?v=5) var(--x) 0/5.4043em 2.3913em no-repeat}
+.flip{transform-origin:50% 42%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.go{animation-delay:0s}
+@keyframes lm-flip{0%,100%{transform:none}8%{transform:scale(1.08,.9)}23%{transform:translateY(-.6em) rotate(95deg)}37%{transform:rotate(180deg) scale(1.1,.92)}44%,70%{transform:rotate(180deg)}85%{transform:translateY(-.4em) rotate(270deg)}99.9%{transform:rotate(360deg)}}
+.logo-tip .beamrow{height:50px;margin-top:5px}.logo-tip .beam{height:15px;border-radius:8px;background:linear-gradient(#b9740c,#fff0b0 13%,#ffd766 30%,#f3b02f 52%,#d98a12 76%,#ffd873 91%,#a8640a)!important;box-shadow:0 0 0 1px #8a5206,0 4px 7px #06283a55}
+.logo-tip .fulcrum{top:13px;z-index:0;border:0!important;width:58px;height:37px;background:url(/img/logo-stand.svg?v=2) center/100% 100% no-repeat}
+.logo-fly.ink .word .l:not(.li):before{background-position-y:-1.1957em}
+/* a glass bubble around "EMpathi"; the i hops out through it */
+.logo-tip .word{font-size:clamp(54px,min(7.4vw,12vh),96px);margin-bottom:.27em;padding-top:.06em}.logo-tip .emw{margin:0 .16em 0 .2em}
+.logo-tip .hl{left:-.18em;right:-.19em;top:-.11em;bottom:-.31em;border-radius:.73em;z-index:1;pointer-events:none;background:linear-gradient(180deg,#ffffff38,#ffffff0a 38%,#ffffff00 60%,#c9f3ff30)!important;box-shadow:inset 0 0 0 .02em #ffffffd9,inset 0 .05em .13em #ffffff8c,inset 0 -.06em .15em #ff9bd880,inset .09em 0 .15em #8be9ff80,inset -.09em 0 .15em #ffe08a80,0 .05em .12em #06283a40}
+.logo-tip .hl:before,.logo-tip .hl:after{content:"";position:absolute;border-radius:50%;background:#fff}.logo-tip .hl:before{left:.2em;top:.075em;width:.62em;height:.06em;opacity:.85;rotate:-3deg;filter:blur(.008em)}.logo-tip .hl:after{right:.26em;bottom:.09em;width:.3em;height:.045em;opacity:.6;rotate:-6deg}
+.logo-fly.ink .hl{background:linear-gradient(180deg,#bfeaf72e,#ffffff00 40%,#a9dff033)!important;box-shadow:inset 0 0 0 .03em #58b3d1,inset 0 -.06em .14em #ff9bd88c,inset .09em 0 .14em #6fd8f28c,inset -.09em 0 .14em #ffd2668c}
+@media(max-width:380px){.logo-tip .word{font-size:47px}}

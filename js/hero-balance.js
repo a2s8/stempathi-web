@@ -46,7 +46,7 @@
       eq.textContent = done ? `x = ${r}` : (l ? `x + ${l}` : n ? `x − ${n}` : 'x') + (d ? ' ≠ ' : ' = ') + r;
       say.textContent = done ? `x is ${r}. You did algebra!` : neg ? (d < 0 ? 'That side got heavier! Add a block on the right.' : d ? 'Too heavy on the right. Take one off.' : n < neg ? 'Level again! Now let the last balloon go.' : `Balloons are −1. They lift. Tap ${neg > 1 ? 'one' : 'it'} to let go.`) : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
       avik.src = done ? '/img/world/avik-cheer.webp' : '/img/hero/avik.webp';
-      $('hb-num').textContent = done ? r : ''; svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done; talk.classList.toggle('won', done); if (done) say.append(' ', get);
+      $('hb-num').textContent = done ? r : ''; if (done && !svg.classList.contains('won')) dispatchEvent(new Event('mathsolved')); svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done; talk.classList.toggle('won', done); if (done) say.append(' ', get);
       for (const b of blocks) b.g.setAttribute('aria-label', b.neg ? 'Let one minus-one balloon go' : (b.on ? 'Take one block off the ' : 'Put one block back on the ') + (b.side ? 'right' : 'left') + ' side');
     }
     function used() { if (!touched) { touched = true; hand.remove(); } }
@@ -132,6 +132,8 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       if (Math.abs(a) < .03 && Math.abs(v) < .2) { a = v = on = 0; } else on = requestAnimationFrame(rock);
       tip.style.setProperty('--tip', a.toFixed(2) + 'deg');
     };
+    const flip = () => { const n = tip.querySelector('.flip'); n.classList.add('go'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; };
+    tip.addEventListener('click', () => { if (!tip.classList.contains('docked')) flip(); }); addEventListener('mathsolved', flip);
     const push = (e, f) => { const r = tip.querySelector('.word').getBoundingClientRect(); v += Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)) * f; if (!on) { t0 = performance.now(); on = requestAnimationFrame(rock); } };
     tip.addEventListener('pointerdown', e => push(e, 75));
     tip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') push(e, 40); });
