@@ -4,7 +4,12 @@
   const NS = 'http://www.w3.org/2000/svg', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const svg = document.getElementById('hb');
   if (svg) {
-    const $ = id => document.getElementById(id), say = $('hb-say'), eq = $('hb-eq'), avik = $('hb-avik'), next = $('hb-next');
+    const $ = id => document.getElementById(id), say = $('hb-say'), eq = $('hb-eq'), avik = $('hb-avik'), next = $('hb-next'), talk = next.parentNode;
+    // a small invitation the moment x is solved: Android goes to Google Play, iPhone and iPad to TestFlight. It sits inside the message, so nothing is covered.
+    const get = document.createElement('a'), ios = !/Android/.test(navigator.userAgent) && (/iPhone|iPad/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    get.id = 'hb-get'; get.textContent = 'Do more in the app';
+    const page = { '/': 'home', '/solve-for-x-with-a-balance/': 'solve_x', '/negative-numbers-for-kids/': 'negatives' }[location.pathname] || 'other';
+    get.href = ios ? 'https://testflight.apple.com/join/U5BZeVx3' : 'https://play.google.com/store/apps/details?id=one.sripathi.equationexplorer&referrer=' + encodeURIComponent('utm_source=website&utm_medium=solved&utm_campaign=' + page);
     const PUZ = [[3, 2], [5, 0, 2], [4, 1], [6, 0, 1], [2, 3]]; // [x, +1 blocks beside x, -1 balloons tied to x]
     const CX = 320, CY = 62, ARM = 176, DROP = 150, S = 50, XS = 74;
     let p = 0, x = 3, blocks = [], ang = 0, vel = 0, raf = 0, done = false, touched = false, drag = null;
@@ -39,9 +44,9 @@
     function read() {
       const l = on(0).length, n = bal().length, r = on(1).length, d = r - x - l + n, neg = PUZ[p][2]; done = !l && !n && !d;
       eq.textContent = done ? `x = ${r}` : (l ? `x + ${l}` : n ? `x − ${n}` : 'x') + (d ? ' ≠ ' : ' = ') + r;
-      say.textContent = done ? `x is ${r}. You just did algebra!` : neg ? (d < 0 ? 'That side got heavier! Add a block on the right.' : d ? 'Too heavy on the right. Take one off.' : n < neg ? 'Level again! Now let the last balloon go.' : `Balloons are −1. They lift. Tap ${neg > 1 ? 'one' : 'it'} to let go.`) : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
+      say.textContent = done ? `x is ${r}. You did algebra!` : neg ? (d < 0 ? 'That side got heavier! Add a block on the right.' : d ? 'Too heavy on the right. Take one off.' : n < neg ? 'Level again! Now let the last balloon go.' : `Balloons are −1. They lift. Tap ${neg > 1 ? 'one' : 'it'} to let go.`) : d < 0 && !l ? 'Too light on the right. Put one back.' : d ? 'It tips! Take one off the other side too.' : l < PUZ[p][1] ? 'Level again! Keep going until x is alone.' : 'What is x? Drag one green block off each side.';
       avik.src = done ? '/img/world/avik-cheer.webp' : '/img/hero/avik.webp';
-      $('hb-num').textContent = done ? r : ''; svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done;
+      $('hb-num').textContent = done ? r : ''; svg.classList.toggle('won', done); next.textContent = PUZ[(p + 1) % PUZ.length][2] ? 'Try balloons' : 'Another one'; next.hidden = !done; talk.classList.toggle('won', done); if (done) say.append(' ', get);
       for (const b of blocks) b.g.setAttribute('aria-label', b.neg ? 'Let one minus-one balloon go' : (b.on ? 'Take one block off the ' : 'Put one block back on the ') + (b.side ? 'right' : 'left') + ' side');
     }
     function used() { if (!touched) { touched = true; hand.remove(); } }
