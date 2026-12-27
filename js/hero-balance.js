@@ -78,12 +78,12 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
     const track = sec.querySelector('.track'), stops = [...sec.querySelectorAll('.stop')], boat = sec.querySelector('.boat'), legs = [...sec.querySelectorAll('.legs button')];
     const paths = sec.querySelectorAll('.route path'), wake = sec.querySelector('#wake rect'), last = stops.length - 1;
     let W = 0, H = 0, now = null, raf = 0;
-    const sea = x => H * (W > 760 ? .79 : .41) + Math.sin(x / W * Math.PI * 2) * H * (W > 760 ? .05 : .035); // the route's height at any point of the sea
+    const sea = x => H * (W > 760 ? .79 : .35) + Math.sin(x / W * Math.PI * 2) * H * (W > 760 ? .05 : .035); // the route's height at any point of the sea
     const rest = t => { const i = Math.min(last - 1, Math.floor(t)), f = Math.max(0, Math.min(1, (t - i - .32) / .36)); return i + f * f * (3 - 2 * f); }; // it waits at each island
     const draw = () => {
-      W = sec.clientWidth; H = sec.querySelector('.stage').clientHeight; let d = '';
+      const was = W; W = sec.clientWidth; H = sec.querySelector('.stage').clientHeight; let d = '';
       for (let x = 0; x <= W * stops.length; x += W / 24) d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + sea(x).toFixed(1);
-      paths.forEach(p => p.setAttribute('d', d)); now = null; go();
+      paths.forEach(p => p.setAttribute('d', d)); if (was !== W) now = null; cancelAnimationFrame(raf); go();
     };
     const go = () => {
       const r = sec.getBoundingClientRect(), t = Math.max(0, Math.min(1, -r.top / (r.height - H))) * last, want = rest(t);
@@ -98,7 +98,7 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
     };
     legs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - H) * i / last, behavior: 'smooth' })));
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
-    addEventListener('resize', draw); draw();
+    addEventListener('resize', draw); draw(); if (window.ResizeObserver) new ResizeObserver(draw).observe(sec.querySelector('.stage')); // phones: the stage grows when the browser bar slides away
   }
 
   // The wordmark is a seesaw: push either end and it rocks back to level

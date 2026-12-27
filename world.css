@@ -60,7 +60,7 @@
 .boat,.route,.legs,.flo{display:none}
 .on .flo{display:block;position:absolute;left:var(--x);top:var(--y);width:calc(clamp(58px,8vw,112px)*var(--w));height:auto;transform:translate(-50%,0) rotate(var(--r))}
 .path.on{height:440vh;height:440svh}
-.on .stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
+.on .stage{position:sticky;top:0;height:100vh;height:100dvh;container-type:size;padding:0;overflow:hidden}
 .on h2{position:absolute;z-index:4;left:16px;right:16px;top:96px}
 .on .track{position:absolute;inset:0;width:500%;display:flex;will-change:transform}
 .on .stop{position:relative;width:20%;height:100%;padding:130px 0 60px;box-sizing:border-box;z-index:1}
@@ -183,3 +183,6 @@
 .won .x-let{opacity:0;transform:scale(.3);transition:transform .3s .45s,opacity .3s .45s}.won .x-num{opacity:1;transform:none;transition:transform .55s cubic-bezier(.2,1.7,.4,1) .75s,opacity .2s .75s}
 @media(prefers-reduced-motion:reduce){.won .x-in,.won .x-lid,.won .x-let,.won .x-num{transition:none}}
 .hb-block svg image{transform:none!important}
+/* the journey is sized by its own stage, which follows the browser bar as it slides away */
+.pop>img{height:min(52cqh,460px)}.duo img{height:min(37cqh,340px)}
+@media(max-width:760px){.on .boat{width:clamp(80px,14cqh,100px)}.isle{width:min(50vw,20cqh)}.pop>img{height:clamp(170px,63cqh - 126px,350px)}.duo img{height:clamp(96px,63cqh - 258px,250px)}.on .legs{bottom:max(14px,env(safe-area-inset-bottom))}.legs button{background:#1c2340}.path .legs button[aria-current]{background:#ffd84a}}
