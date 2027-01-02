@@ -152,7 +152,7 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       tip.style.transform = `translate(${x0 + (b.left + 4 - x0) * p}px,${y0 + (y1 - y0) * p}px) scale(${1 + (k - 1) * p})`;
       tip.style.setProperty('--off', Math.max(0, 1 - p * 2.6)); tip.classList.toggle('ink', y0 + (y1 - y0) * p + word.offsetHeight * (1 + (k - 1) * p) * .55 < b.top + b.height / 2 + 32); tip.classList.toggle('docked', p === 1); home.classList.toggle('flying', p < 1);
     };
-    const measure = () => { slot.style.height = tip.offsetHeight + 'px'; high = tip.offsetHeight - tag.offsetHeight - 2; k = (innerWidth > 760 && innerWidth < 1000 ? 36 : 46) / high; wm.style.width = (tip.offsetWidth + parseFloat(getComputedStyle(word).fontSize) * .95) * k + 8 + 'px'; place(); }; // .95em: the small .com
+    const measure = () => { slot.style.height = tip.offsetHeight + 'px'; high = tip.offsetHeight - tag.offsetHeight - 2; k = (innerWidth > 760 && innerWidth < 1000 ? 36 : 46) / high; wm.style.width = (tip.offsetWidth + parseFloat(getComputedStyle(word).fontSize) * .95) * k + 8 + 'px'; place(); // .95em: the small .com };
     tip.addEventListener('click', () => { if (tip.classList.contains('docked')) scrollTo({ top: 0, behavior: 'smooth' }); });
     home.classList.add('seesaw');
     addEventListener('scroll', () => tip.getAnimations({ subtree: true }).forEach(a => { try { a.finish(); } catch (e) { /* endless ones keep playing */ } }), { passive: true, once: true }); // the opening never plays half way up
