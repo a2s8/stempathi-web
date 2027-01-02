@@ -20,7 +20,11 @@
   addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.pid) return; const q = pt(e); drag.x = q[0] + drag.dx; drag.y = q[1] + drag.dy; if (drag.lift) drag.lift(q); });
   const up = e => { if (!drag || e.pointerId !== drag.pid) return; const p = drag; drag = null; p.g.classList.remove('held'); p.drop(pt(e)); wake(); };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  const win = t => { won = true; say.textContent = t; next.hidden = false; };
+  // after a solved puzzle, one quiet way on to the app
+  const more = document.createElement('a'); more.id = 'hb-get'; more.textContent = 'Do more in the app';
+  const ios = !/Android/.test(navigator.userAgent) && (/iPhone|iPad/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  more.href = ios ? 'https://testflight.apple.com/join/U5BZeVx3' : 'https://play.google.com/store/apps/details?id=one.sripathi.equationexplorer&referrer=' + encodeURIComponent('utm_source=website&utm_medium=solved&utm_campaign=' + location.pathname.split('/')[1]);
+  const win = t => { won = true; say.textContent = t + ' '; say.append(more); next.hidden = false; };
   const clear = () => { P.forEach(p => p.g.remove()); P = []; won = false; next.hidden = true; };
 
   if (S.dataset.mode === 'place') {
