@@ -1,0 +1,22 @@
+name: Agreed features
+# Tries every row of KEEP.md in a real browser before a change goes live.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every script can be read
+        run: for f in js/*.js; do node --check "$f"; done
+      - name: Try every agreed feature
+        if: always()
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1.49.1
+          python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          node tools/keep.mjs

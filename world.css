@@ -198,7 +198,7 @@
 .flip{transform-origin:38.8% 34%;animation:lm-flip 2.6s ease-in-out 4.2s backwards}.flip.replay{animation-delay:0s}
 @keyframes lm-flip{0%,100%{transform:none}8%{transform:scale(1.08,.9)}23%{transform:translateY(-.6em) rotate(95deg)}37%{transform:rotate(180deg) scale(1.1,.92)}44%,70%{transform:rotate(180deg)}85%{transform:translateY(-.4em) rotate(270deg)}99.9%{transform:rotate(360deg)}}
 /* light behind "EMpathi": it fades in under the T, so STEM stays one word */
-.logo-tip .word .hl{left:-.2em;right:.02em;top:-.03em;bottom:-.03em;border-radius:.24em;z-index:-1;background:#fff!important;filter:drop-shadow(0 .03em .07em #b0502a40);-webkit-mask:linear-gradient(90deg,transparent,#000 .32em);mask:linear-gradient(90deg,transparent,#000 .32em);animation:lm-mark .9s cubic-bezier(.4,0,.2,1) 1s both}.logo-tip .emw{isolation:isolate}
+.logo-tip .word .hl{left:-.2em;right:.1em;top:-.03em;bottom:-.03em;border-radius:.24em;z-index:-1;background:#fff!important;filter:drop-shadow(0 .03em .07em #b0502a40);-webkit-mask:linear-gradient(90deg,transparent,#000 .32em);mask:linear-gradient(90deg,transparent,#000 .32em);animation:lm-mark .9s cubic-bezier(.4,0,.2,1) 1s both}.logo-tip .emw{isolation:isolate}
 .logo-fly.ink .word .hl{background:#c8f1e3!important;filter:none}
 @keyframes lm-mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 /* the app icon's seesaw, a gold bar on a blue metal triangle */
@@ -213,6 +213,10 @@
 .world h1{cursor:pointer}.world h1.hop span{animation:hop 1s ease-out calc(var(--d) - 1.9s)}
 @keyframes hop{0%,100%{transform:none}12%{transform:scale(1.1,.8)}34%{transform:translateY(-.26em) scale(.95,1.08) rotate(-4deg)}54%{transform:scale(1.12,.82)}70%{transform:translateY(-.1em) scale(.98,1.04) rotate(2deg)}84%{transform:scale(1.04,.95)}}
 @media(prefers-reduced-motion:reduce){.world h1 span,.world h1.hop span{animation:none}}
-/* ".com" on the big logo: room for it on phones, and large enough to read once the logo is in the bar */
+/* The dot of the i is the dot of ".com" (founder 2027-01-01): room for "com" on the big logo: room for it on phones, and large enough to read once the logo is in the bar */
 @media(max-width:480px){.logo-tip .word{font-size:clamp(44px,14.2vw,60px)}}
-.logo-fly .word::after{transition:font-size .25s}.logo-fly.docked .word::after{font-size:.38em;left:calc(100% + .04em);top:.14em}.seesaw .brand .wm::after{content:none}
+.logo-tip .word::after{left:calc(100% - .34em);top:.58em}.logo-fly .word::after{transition:font-size .25s}.logo-fly.docked .word::after{font-size:.38em;left:calc(100% - .2em);top:.24em}.seesaw .brand .wm::after{content:none}
+/* When the i turns over, "com" travels with its dot: down to the bottom, then back up (founder 2027-01-01) */
+.logo-tip .word{--drop:2.3em}.logo-fly.docked .word{--drop:1.5em}
+.logo-tip .word::after{animation:lm-sub 3.6s ease-out both,lm-com 2.6s ease-in-out 4.2s}.logo-tip .word.replay::after{animation:lm-com 2.6s ease-in-out}.logo-tip .word.hush::after{animation:none}
+@keyframes lm-com{0%,100%{transform:none}8%{transform:translateY(.25em)}23%{transform:translate(1.1em,-1.1em)}37%{transform:translateY(calc(var(--drop) + .1em))}44%,70%{transform:translateY(var(--drop))}85%{transform:translate(1.4em,.6em)}}
