@@ -203,7 +203,7 @@
 @keyframes lm-mark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 /* the app icon's seesaw, a gold bar on a blue metal triangle */
 /* real metal: brushed gold bar with square ends on a steel stand, rendered in 3D (founder 2027-01-01: metal is never rounded) */
-.logo-tip .beamrow{height:55px;margin-top:5px}.logo-tip .beam{height:18px;border-radius:0;background:url(/img/logo-beam.webp?v=1) 0 0/100% 100% no-repeat!important;box-shadow:0 5px 8px #7a3a1a40}
+.logo-tip .beamrow{height:65px;margin-top:5px}.logo-tip .beam{height:18px;border-radius:0;background:url(/img/logo-beam.webp?v=1) 0 0/100% 100% no-repeat!important;box-shadow:0 5px 8px #7a3a1a40}
 .logo-tip .fulcrum{top:16px;z-index:0;border:0!important;width:54px;height:39px;background:url(/img/logo-stand.webp?v=1) center/100% 100% no-repeat}
 @media(max-width:640px){.logo-tip .word{font-size:min(16.2vw,66px)}}
 /* a bright morning sky, so light comes through the glass */
