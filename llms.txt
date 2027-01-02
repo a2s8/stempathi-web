@@ -20,6 +20,7 @@ Key facts (true as of 2026-12-27, Android on Google Play):
 
 ## Math, explained
 - [Math balance scale online: solve for x](https://stempathi.com/solve-for-x-with-a-balance/): Show a child what x means with a balance scale you can play with. Take the same amount off both sides until x is alone. Steps, examples and common mistakes.
+- [3rd grade word problems you can see](https://stempathi.com/3rd-grade-word-problems/): Two-step word problems solved with pictures on a balance scale. Six free problems to print, with answers and tips for 3rd grade. No sign-up.
 - [Why do we carry the 1? Regrouping with blocks](https://stempathi.com/regrouping-with-blocks/): See why we carry the 1 and why we borrow, with tens and ones blocks. 58 + 35 and 64 − 15 in pictures, plus what to say when a child gets stuck.
 - [Negative numbers for kids, with blocks and balloons](https://stempathi.com/negative-numbers-for-kids/): A block pushes a scale down: +1. A balloon pulls it up: −1. Play with x − 2 = 3 and see why taking away a negative makes a number bigger.
 - [Balance scale math apps for kids on Android](https://stempathi.com/balance-scale-math-apps/): Five Android apps that use a balance scale to teach equations, with ages, price, ads and offline use, checked on Google Play on December 27, 2026.
