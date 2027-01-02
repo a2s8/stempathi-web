@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stempathi.sripathi.one/sitemap.xml
+Sitemap: https://stempathi.com/sitemap.xml

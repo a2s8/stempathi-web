@@ -1,10 +1,10 @@
 #!/bin/sh
 # Ping IndexNow (Bing, Yandex and others) about changed pages.
-# Usage: tools/indexnow.sh https://stempathi.sripathi.one/ https://stempathi.sripathi.one/faq/ ...
+# Usage: tools/indexnow.sh https://stempathi.com/ https://stempathi.com/faq/ ...
 #        tools/indexnow.sh --all     (every URL in sitemap.xml)
 # The key is public by design: it is the file at the site root that proves we own the host.
 set -eu
-HOST="stempathi.sripathi.one"
+HOST="stempathi.com"
 KEY="cb2617571cc0a9d879b0f043d1bb370f"
 cd "$(dirname "$0")/.."
 if [ "${1:-}" = "--all" ]; then
