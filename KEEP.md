@@ -19,3 +19,4 @@ To remove or change a row, get a clear yes for that row first, then change the r
 | 11 | Phone | The menu opens, and no page scrolls sideways | Dec 2026 |
 | 12 | All | No script errors, no missing pictures or files | Jan 1, 2027 |
 | 13 | Home | When the i turns upside down, "com" goes down and back up with its dot | Jan 1, 2027 |
+| 14 | Home | The logo's bar is real metal: square ends, brushed gold with shine, on a steel stand | Jan 1, 2027 |
