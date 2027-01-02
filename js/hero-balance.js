@@ -132,7 +132,7 @@ b.line = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-l
       if (Math.abs(a) < .03 && Math.abs(v) < .2) { a = v = on = 0; } else on = requestAnimationFrame(rock);
       tip.style.setProperty('--tip', a.toFixed(2) + 'deg');
     };
-    const flip = () => { const n = tip.querySelector('.flip'); n.classList.add('replay'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; };
+    const flip = () => { const n = tip.querySelector('.flip'), w = tip.querySelector('.word'); w.classList.add('hush'); w.offsetWidth; w.classList.remove('hush'); w.classList.add('replay'); n.classList.add('replay'); n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; };
     tip.addEventListener('click', () => { if (!tip.classList.contains('docked')) flip(); }); addEventListener('mathsolved', flip);
     const h1 = document.getElementById('h1'), hop = () => { const w = [...h1.children]; h1.classList.add('hop'); w.forEach(n => n.style.animation = 'none'); h1.offsetWidth; w.forEach(n => n.style.animation = ''); };
     h1.addEventListener('click', hop); addEventListener('mathsolved', hop);
