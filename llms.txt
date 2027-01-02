@@ -2,6 +2,8 @@
 
 > A hands-on math app for children aged 5 to 11 (from first counting at Pre-K–K to equations at grades 5–7). Children move cubes, tens and hundreds on a balance scale to learn counting, place value and equations. Works fully offline. No ads, no account, no analytics, no tracking SDKs, and no backend: the app sends nothing to the makers; progress stays on the device. Free to download and free to start (all of kindergarten and the first two rounds of every later island); one optional family unlock, a single Google Play purchase with no subscription, opens the rest. The child never sees a price. Android on Google Play (https://play.google.com/store/apps/details?id=one.sripathi.equationexplorer); iPhone and iPad in early access on TestFlight (https://testflight.apple.com/join/U5BZeVx3). Made by Sripathi.One.
 
+Name: STEMpathi (STEM plus empathy). In the logo the last i flips into an exclamation mark, so it briefly reads "STEMpath!"; it is the same app. Not connected with other companies or programs called Stempath.
+
 Key facts (true as of 2026-12-27, Android on Google Play):
 - Method: concrete pieces first, then pictures, then numbers (Bruner's enactive–iconic–symbolic modes); a balance scale for the meaning of the equal sign; negative numbers as balloons that pull a pan up; islands in learning order, informed by the learning-trajectories approach (Clements & Sarama).
 - Islands: Counting Shore (Pre-K–K), Make-Ten Reef (K–1), Tens Harbour (grades 1–2), Hundreds Peaks (grades 2–3), Sharing Bridge (grades 3–4), Unknowns Summit (grades 5–7).
