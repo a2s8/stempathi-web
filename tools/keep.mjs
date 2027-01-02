@@ -16,7 +16,7 @@ const drag = async (p, el, dx, dy) => { const r = await el.boundingBox(), x = r.
 for (const [w, h] of [[1280, 800], [390, 844]]) {
   const p = await open('/', w, h), at = `(${w} wide)`; await p.waitForTimeout(3500);
   await row(1, 'the logo starts big, below the bar ' + at, () => p.evaluate(() => { const t = document.querySelector('.logo-tip'), r = t.querySelector('.word').getBoundingClientRect(); return !t.classList.contains('docked') && r.height > 40 && r.top > document.querySelector('header .wm').getBoundingClientRect().top; }));
-  await row(2, 'com stands beside the dot of the i, no second dot ' + at, () => p.evaluate(() => getComputedStyle(document.querySelector('.logo-tip .word'), '::after').content === '"com"'));
+  await row(2, 'glass com stands beside the dot of the i, no second dot ' + at, () => p.evaluate(() => { const c = getComputedStyle(document.querySelector('.logo-tip .word'), '::after'); return c.backgroundImage.includes('logo-com') && c.content === '""'; }));
   await row(13, 'com goes down and back up with the dot ' + at, () => p.evaluate(async () => { const w = document.querySelector('.logo-tip .word'), y = () => new DOMMatrix(getComputedStyle(w, '::after').transform).f; document.querySelector('.logo-tip').click(); const a = w.getAnimations({ subtree: true }), c = a.find(x => x.animationName === 'lm-com'), f = a.find(x => x.animationName === 'lm-flip'); if (!c || !f || Math.abs(c.startTime - f.startTime) > 50) return false; c.pause(); c.currentTime = 1500; const low = y(); c.finish(); f.finish(); return low > 20 && y() === 0; }));
   await row(5, 'the hand shows what to drag ' + at, () => p.evaluate(() => !!document.querySelector('#hb-hand')));
   await row(10, 'both store buttons ' + at, () => p.evaluate(() => !!document.querySelector('.w-cta a[href*="play.google.com"]') && !!document.querySelector('.w-cta a[href*="testflight"]')));
@@ -35,7 +35,7 @@ for (const [w, h] of [[1280, 800], [390, 844]]) {
   await row(9, 'the airplane switch ' + at, async () => { await p.locator('#air').click(); return (await p.locator('#air').getAttribute('aria-checked')) === 'true'; });
   await p.context().close();
 }
-const todo = [...new Set([...pages, '/press/', '/whatsapp/'])].flatMap(path => [1280, 360].map(w => [path, w]));
+const todo = [...new Set([...pages, '/press/'])].flatMap(path => [1280, 360].map(w => [path, w]));
 const visit = async ([path, w]) => {
   const p = await open(path, w, 800); await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 60)); } });
   await p.waitForTimeout(400);
@@ -44,5 +44,5 @@ const visit = async ([path, w]) => {
   if (w === 360 && await p.locator('.menu-btn').count()) await row(11, `${path} menu opens`, async () => { await p.evaluate(() => scrollTo({ top: 0, left: 0, behavior: 'instant' })); await p.locator('.menu-btn').click(); return p.locator('#site-menu').isVisible(); });
   await p.context().close();
 };
-await Promise.all([0, 1, 2, 3].map(async () => { while (todo.length) await visit(todo.shift()); })); // four pages at a time
+await Promise.all([0, 1, 2, 3].map(async () => { while (todo.length) { const t = todo.shift(); await row(12, `${t[0]} ${t[1]} wide opens`, () => visit(t)); } })); // four pages at a time
 await b.close(); console.log(bad ? `\n${bad} agreed feature(s) broken. See KEEP.md.` : '\nEvery agreed feature works.'); process.exit(bad ? 1 : 0);

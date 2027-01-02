@@ -7,7 +7,7 @@ To remove or change a row, get a clear yes for that row first, then change the r
 | # | Page | What stays | Agreed |
 |---|---|---|---|
 | 1 | Home | The big logo glides into the top bar on scroll, and comes back out at the top | Dec 2026 |
-| 2 | All | The dot of the i is the dot of ".com": a small "com" stands beside it, and there is never a second dot | Jan 1, 2027 |
+| 2 | All | The dot of the i is the dot of ".com": a small glass "com" stands beside it, and there is never a second dot | Jan 1, 2027 |
 | 3 | Home | The balance plays: taking a block tips it, taking two off each side shows x = 3 | Dec 2026 |
 | 4 | Home | Solving it makes Avik cheer and offers another puzzle | Dec 2026 |
 | 5 | Home | The pointing hand shows a child what to drag | Dec 2026 |

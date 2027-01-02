@@ -215,7 +215,7 @@
 @media(prefers-reduced-motion:reduce){.world h1 span,.world h1.hop span{animation:none}}
 /* The dot of the i is the dot of ".com" (founder 2027-01-01): room for "com" on the big logo: room for it on phones, and large enough to read once the logo is in the bar */
 @media(max-width:480px){.logo-tip .word{font-size:clamp(44px,14.2vw,60px)}}
-.logo-tip .word::after{left:calc(100% - .34em);top:.58em}.logo-fly .word::after{transition:font-size .25s}.logo-fly.docked .word::after{font-size:.38em;left:calc(100% - .2em);top:.24em}.seesaw .brand .wm::after{content:none}
+.logo-tip .word::after{left:calc(100% - .38em);top:.55em}.logo-fly .word::after{transition:font-size .25s}.logo-fly.docked .word::after{font-size:.42em;left:calc(100% - .2em);top:.14em}.seesaw .brand .wm::after{content:none}
 /* When the i turns over, "com" travels with its dot: down to the bottom, then back up (founder 2027-01-01) */
 .logo-tip .word{--drop:2.3em}.logo-fly.docked .word{--drop:1.5em}
 .logo-tip .word::after{animation:lm-sub 3.6s ease-out both,lm-com 2.6s ease-in-out 4.2s}.logo-tip .word.replay::after{animation:lm-com 2.6s ease-in-out}.logo-tip .word.hush::after{animation:none}
