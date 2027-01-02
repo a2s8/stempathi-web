@@ -153,7 +153,7 @@
 .w-bal{position:absolute;z-index:-1;width:clamp(50px,5.6vw,84px);height:auto;transform-origin:50% 90%;animation:rise 2.6s cubic-bezier(.2,.7,.3,1) both,sway 5s ease-in-out 2.6s infinite alternate}
 .w-bal.red{animation-delay:.25s,2.85s}.w-bal.blue{animation-delay:.5s,3.1s}
 @keyframes rise{from{transform:translateY(95vh) rotate(9deg)}}@keyframes sway{from{transform:none}to{transform:translateY(-14px) rotate(-6deg)}}.w-bal.yellow{left:21%;bottom:41%}.w-bal.red{right:18%;bottom:46%}.w-bal.blue{right:10%;bottom:36%}
-.f1{left:9%;top:210px;width:66px}.f2{right:13%;top:150px;width:58px}.f3{display:block;right:24%;top:112px;width:44px}
+.f1{left:9%;top:210px;width:66px}.f2{right:13%;top:150px;width:58px}.f3{display:block;right:13%;top:190px;width:44px}
 .w-avik{transform-origin:50% 100%;animation:hello .9s cubic-bezier(.2,1.5,.4,1) both,breathe 3.6s ease-in-out 1s infinite alternate}
 @keyframes hello{from{transform:translateX(-60px) rotate(-7deg)}}@keyframes breathe{to{transform:rotate(1.2deg)}}
 @media(min-width:641px){.w-talk{flex-wrap:nowrap;width:max-content;position:relative;left:50%;transform:translateX(-50%)}}
@@ -213,3 +213,6 @@
 .world h1{cursor:pointer}.world h1.hop span{animation:hop 1s ease-out calc(var(--d) - 1.9s)}
 @keyframes hop{0%,100%{transform:none}12%{transform:scale(1.1,.8)}34%{transform:translateY(-.26em) scale(.95,1.08) rotate(-4deg)}54%{transform:scale(1.12,.82)}70%{transform:translateY(-.1em) scale(.98,1.04) rotate(2deg)}84%{transform:scale(1.04,.95)}}
 @media(prefers-reduced-motion:reduce){.world h1 span,.world h1.hop span{animation:none}}
+/* ".com" on the big logo: room for it on phones, and large enough to read once the logo is in the bar */
+@media(max-width:480px){.logo-tip .word{font-size:clamp(44px,14.2vw,60px)}}
+.logo-fly .word::after{transition:font-size .25s}.logo-fly.docked .word::after{font-size:.38em;left:calc(100% + .04em);top:.14em}.seesaw .brand .wm::after{content:none}
