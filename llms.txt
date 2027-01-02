@@ -12,27 +12,27 @@ Key facts (true as of 2026-12-27, Android on Google Play):
 - Not claimed: no study of learning outcomes has been run; no ratings or awards.
 
 ## Pages
-- [Home](https://stempathi.sripathi.one/): what the app is, lesson captures, how to get it on Google Play
-- [How it teaches](https://stempathi.sripathi.one/how-it-teaches/): the method, skills by island and grade, research references
-- [Parent FAQ](https://stempathi.sripathi.one/faq/): ages, offline use, ads, account, privacy, price, devices
-- [How to choose a math app for a young child](https://stempathi.sripathi.one/choosing-a-math-app/): an eight-question checklist, with STEMpathi's answers and its limits
-- [Get the app](https://stempathi.sripathi.one/get/): Google Play download; iPhone and iPad early access on TestFlight
+- [Home](https://stempathi.com/): what the app is, lesson captures, how to get it on Google Play
+- [How it teaches](https://stempathi.com/how-it-teaches/): the method, skills by island and grade, research references
+- [Parent FAQ](https://stempathi.com/faq/): ages, offline use, ads, account, privacy, price, devices
+- [How to choose a math app for a young child](https://stempathi.com/choosing-a-math-app/): an eight-question checklist, with STEMpathi's answers and its limits
+- [Get the app](https://stempathi.com/get/): Google Play download; iPhone and iPad early access on TestFlight
 
 ## Math, explained
-- [Math balance scale online: solve for x](https://stempathi.sripathi.one/solve-for-x-with-a-balance/): Show a child what x means with a balance scale you can play with. Take the same amount off both sides until x is alone. Steps, examples and common mistakes.
-- [Why do we carry the 1? Regrouping with blocks](https://stempathi.sripathi.one/regrouping-with-blocks/): See why we carry the 1 and why we borrow, with tens and ones blocks. 58 + 35 and 64 − 15 in pictures, plus what to say when a child gets stuck.
-- [Negative numbers for kids, with blocks and balloons](https://stempathi.sripathi.one/negative-numbers-for-kids/): A block pushes a scale down: +1. A balloon pulls it up: −1. Play with x − 2 = 3 and see why taking away a negative makes a number bigger.
-- [Balance scale math apps for kids on Android](https://stempathi.sripathi.one/balance-scale-math-apps/): Five Android apps that use a balance scale to teach equations, with ages, price, ads and offline use, checked on Google Play on December 27, 2026.
-- [Balance scale math worksheet: find x](https://stempathi.sripathi.one/balance-scale-worksheet/): A free one-page worksheet with six balance scale problems, from x + 2 = 5 to 2x + 2 = 8. Answers and tips on the second page. No sign-up.
-- [Place value blocks online: tens and ones](https://stempathi.sripathi.one/place-value-blocks/): Drag tens and ones to build a number, free in your browser. Ten ones lock into one ten. With pictures, common mistakes and a no-app version.
-- [Number bonds to 10: every way to make ten](https://stempathi.sripathi.one/number-bonds-to-10/): Move blocks to find every number bond to 10, free in your browser. All the pairs, the make ten strategy, common mistakes and a no-app version.
-- [What is Singapore math? Blocks, then pictures, then numbers](https://stempathi.sripathi.one/singapore-math-at-home/): Singapore math teaches each idea with real things, then pictures, then numbers. See number bonds and a bar model solved, and try it at home for free.
-- [Math manipulatives online: free tools you can move](https://stempathi.sripathi.one/math-manipulatives-online/): Free online math manipulatives for kids: tens and ones, number bonds, a balance scale and balloons for negative numbers. No sign-up, no ads.
+- [Math balance scale online: solve for x](https://stempathi.com/solve-for-x-with-a-balance/): Show a child what x means with a balance scale you can play with. Take the same amount off both sides until x is alone. Steps, examples and common mistakes.
+- [Why do we carry the 1? Regrouping with blocks](https://stempathi.com/regrouping-with-blocks/): See why we carry the 1 and why we borrow, with tens and ones blocks. 58 + 35 and 64 − 15 in pictures, plus what to say when a child gets stuck.
+- [Negative numbers for kids, with blocks and balloons](https://stempathi.com/negative-numbers-for-kids/): A block pushes a scale down: +1. A balloon pulls it up: −1. Play with x − 2 = 3 and see why taking away a negative makes a number bigger.
+- [Balance scale math apps for kids on Android](https://stempathi.com/balance-scale-math-apps/): Five Android apps that use a balance scale to teach equations, with ages, price, ads and offline use, checked on Google Play on December 27, 2026.
+- [Balance scale math worksheet: find x](https://stempathi.com/balance-scale-worksheet/): A free one-page worksheet with six balance scale problems, from x + 2 = 5 to 2x + 2 = 8. Answers and tips on the second page. No sign-up.
+- [Place value blocks online: tens and ones](https://stempathi.com/place-value-blocks/): Drag tens and ones to build a number, free in your browser. Ten ones lock into one ten. With pictures, common mistakes and a no-app version.
+- [Number bonds to 10: every way to make ten](https://stempathi.com/number-bonds-to-10/): Move blocks to find every number bond to 10, free in your browser. All the pairs, the make ten strategy, common mistakes and a no-app version.
+- [What is Singapore math? Blocks, then pictures, then numbers](https://stempathi.com/singapore-math-at-home/): Singapore math teaches each idea with real things, then pictures, then numbers. See number bonds and a bar model solved, and try it at home for free.
+- [Math manipulatives online: free tools you can move](https://stempathi.com/math-manipulatives-online/): Free online math manipulatives for kids: tens and ones, number bonds, a balance scale and balloons for negative numbers. No sign-up, no ads.
 
 ## Policies
-- [Privacy policy](https://stempathi.sripathi.one/privacy/)
-- [Support](https://stempathi.sripathi.one/support/)
-- [Terms of use](https://stempathi.sripathi.one/terms/)
+- [Privacy policy](https://stempathi.com/privacy/)
+- [Support](https://stempathi.com/support/)
+- [Terms of use](https://stempathi.com/terms/)
 
 ## Optional
 - [Google Play listing](https://play.google.com/store/apps/details?id=one.sripathi.equationexplorer)
